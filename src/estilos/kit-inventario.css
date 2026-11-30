@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Kit da Fábrica · Inventário de estoque: checklist e cartão da planilha,
+   entre a calculadora e o formulário, na mesma camada clara (.ol-tool).
+   ========================================================================== */
+
+.ol-invkit {
+  background: var(--ol-light);
+  color: var(--ol-ink);
+}
+.ol-invkit__inner {
+  max-width: var(--ol-max);
+  margin: 0 auto;
+  padding: clamp(8px, 2vw, 24px) var(--ol-gutter) clamp(32px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.75fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+@media (max-width: 1000px) {
+  .ol-invkit__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Checklist ---- */
+
+.ol-invcheck {
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--ol-white);
+  border: 1px solid var(--ol-light-border);
+  border-radius: 18px;
+}
+.ol-invcheck__fonte {
+  display: none;
+}
+.ol-invcheck__etapas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+@media (max-width: 760px) {
+  .ol-invcheck__etapas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ol-invcheck__etapa h3 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ol-green-ink);
+}
+.ol-invcheck__quando {
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  color: var(--ol-ink-3);
+}
+.ol-invcheck__etapa ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  list-style: none;
+}
+.ol-invcheck__etapa li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ol-ink-2);
+}
+/* Caixinha para marcar no papel. */
+.ol-invcheck__etapa li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--ol-green-deep);
+  border-radius: 4px;
+}
+.ol-invcheck__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+/* ---- Cartão da planilha ---- */
+
+.ol-invplan {
+  position: sticky;
+  top: 96px;
+}
+@media (max-width: 1000px) {
+  .ol-invplan {
+    position: static;
+  }
+}
+.ol-invplan .ol-card__title {
+  margin-top: 6px;
+}
+.ol-invplan__abas {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  list-style: none;
+}
+.ol-invplan__abas li {
+  display: grid;
+  gap: 2px;
+  padding-left: 12px;
+  border-left: 2px solid rgb(46 232 168 / 0.45);
+}
+.ol-invplan__abas b {
+  font-size: 0.9375rem;
+  color: var(--ol-ink);
+}
+.ol-invplan__abas span {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ol-ink-3);
+}
+.ol-invplan__botao {
+  margin-top: 22px;
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---- Impressão só do checklist (classe posta no <html> pelo botão) ---- */
+
+@media print {
+  html.ol-imprime-checklist body *:not(:has(.ol-invcheck)):not(.ol-invcheck):not(.ol-invcheck *) {
+    display: none !important;
+  }
+  html.ol-imprime-checklist body *:has(.ol-invcheck) {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    position: static !important;
+    transform: none !important;
+  }
+  html.ol-imprime-checklist .ol-invkit__inner {
+    display: block !important;
+  }
+  html.ol-imprime-checklist .ol-invcheck {
+    border: 0;
+    padding: 0;
+  }
+  html.ol-imprime-checklist .ol-invcheck__fonte {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 10pt;
+    color: #555;
+  }
+  html.ol-imprime-checklist .ol-invcheck__etapas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.ol-imprime-checklist .ol-invcheck__etapa {
+    break-inside: avoid;
+  }
+  html.ol-imprime-checklist .ol-invcheck__acoes,
+  html.ol-imprime-checklist .ol-invcheck .ol-card__lead {
+    display: none !important;
+  }
+  html.ol-imprime-checklist .ol-invcheck__etapa li {
+    font-size: 11pt;
+    color: #000;
+  }
+}

@@ -287,7 +287,7 @@ export function SimuladorLeiDoBem() {
           descricao={
             liberado
               ? "Um especialista da Origami revisa as suas respostas, aponta o que pode sustentar a exclusão e o que precisa de documentação. A captação é feita em parceria com a PIN, e a cobrança só acontece se o capital for liberado."
-              : "Deixe seu nome e e-mail ou WhatsApp para ver o percentual de exclusão, o valor excluído e cada passo da conta com a base legal. Um especialista da Origami revisa o enquadramento com você."
+              : "Deixe seu nome, e-mail e WhatsApp para ver o percentual de exclusão, o valor excluído e cada passo da conta com a base legal. Um especialista da Origami revisa o enquadramento com você."
           }
           rotuloBotao={liberado ? "Quero a análise" : "Ver a memória de cálculo"}
           dados={dados}

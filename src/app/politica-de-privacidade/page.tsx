@@ -9,7 +9,7 @@ import { metadataDaPagina } from "@/lib/seo/metadata";
    social e CNPJ quando forem publicados no rodapé. */
 
 const CAMINHO = "/politica-de-privacidade";
-const ATUALIZADA_EM = "2026-11-23";
+const ATUALIZADA_EM = "2026-11-30";
 
 export const metadata = metadataDaPagina({
   titulo: "Política de privacidade",
@@ -87,8 +87,10 @@ export default function PoliticaDePrivacidade() {
           caixa do formulário (art. 7º, I), e os procedimentos preliminares de um eventual contrato a seu pedido (art. 7º, V).
         </p>
         <p>
-          OEE, custo hora-máquina, Lei do Bem, fomento à inovação e diagnóstico são calculados no navegador. O resultado principal aparece sem
-          cadastro; para ver o detalhamento, você informa nome e e-mail ou WhatsApp, que seguem com o resultado para a equipe comercial. Na
+          OEE, custo hora-máquina, Lei do Bem, fomento à inovação, diagnóstico e as ferramentas do Kit da Fábrica são calculados no navegador.
+          Na curva ABC de estoque, a planilha que você cola ou abre é lida só no seu navegador: a lista de itens não é enviada à Origami; com o
+          contato seguem apenas números agregados do resultado. O resultado principal aparece sem
+          cadastro; para ver o detalhamento, você informa nome, e-mail e WhatsApp, que seguem com o resultado para a equipe comercial. Na
           calculadora da reforma tributária,
           os parâmetros da operação passam pelo servidor da Origami e seguem para a API da Receita Federal para produzir o cálculo. Quando você envia
           um formulário, o contexto e o resultado informado seguem junto ao contato para a equipe comercial.

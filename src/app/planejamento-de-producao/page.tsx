@@ -376,7 +376,9 @@ export default function PaginaPlanejamentoDeProducao() {
                   </li>
                   <li>
                     <strong>Capital de giro e estoque.</strong>
-                    {" Programação melhor reduz material parado e produto em processo. O ganho é o custo financeiro desse dinheiro que deixa de ficar imobilizado."}
+                    {" Programação melhor reduz material parado e produto em processo. O ganho é o custo financeiro desse dinheiro que deixa de ficar imobilizado. Para medir o material parado hoje, faça a "}
+                    <a href="/kit-da-fabrica/curva-abc-de-estoque">curva ABC do estoque</a>
+                    {"."}
                   </li>
                   <li>
                     <strong>Custo do projeto.</strong>

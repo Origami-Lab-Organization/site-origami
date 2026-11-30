@@ -7,7 +7,9 @@ import { useSyncExternalStore } from "react";
    o detalhamento de todas. Sem armazenamento (aba privada, bloqueio), vale
    até recarregar a página. */
 
-const CHAVE = "ol-detalhamento-liberado";
+/* v2 desde 30/11/2026, quando o contato passou a exigir e-mail e WhatsApp:
+   quem liberou antes com um só deles deixa o outro na próxima vez. */
+const CHAVE = "ol-detalhamento-liberado-v2";
 const EVENTO = "ol:detalhamento-liberado";
 let liberadoNestaPagina = false;
 

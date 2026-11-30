@@ -118,12 +118,12 @@ const FERRAMENTAS = [
 const PERGUNTAS: Pergunta[] = [
   {
     pergunta: "As ferramentas são gratuitas?",
-    resposta: "Sim, todas são gratuitas. O resultado principal aparece na hora; o detalhamento completo é liberado quando você informa nome e e-mail ou WhatsApp.",
+    resposta: "Sim, todas são gratuitas. O resultado principal aparece na hora; o detalhamento completo é liberado quando você informa nome, e-mail e WhatsApp.",
   },
   {
     pergunta: "Onde os cálculos são feitos e para quem os dados são enviados?",
     resposta:
-      "OEE, custo hora-máquina, Lei do Bem, fomento à inovação e diagnóstico de modernização são calculados no seu navegador. Na calculadora da reforma tributária, os parâmetros da operação, como valor, data, município e classificação tributária, passam pelo servidor da Origami e são enviados à API pública da Receita Federal para calcular CBS e IBS. O resultado principal sai sem cadastro. Para ver o detalhamento, você informa nome e e-mail ou WhatsApp; esse contato e o resultado seguem para a equipe comercial da Origami.",
+      "OEE, custo hora-máquina, Lei do Bem, fomento à inovação e diagnóstico de modernização são calculados no seu navegador. Na calculadora da reforma tributária, os parâmetros da operação, como valor, data, município e classificação tributária, passam pelo servidor da Origami e são enviados à API pública da Receita Federal para calcular CBS e IBS. O resultado principal sai sem cadastro. Para ver o detalhamento, você informa nome, e-mail e WhatsApp; esse contato e o resultado seguem para a equipe comercial da Origami.",
   },
   {
     pergunta: "Posso usar o resultado para decidir um investimento?",
@@ -157,7 +157,7 @@ export default function PaginaFerramentas() {
       rotulo="Ferramentas gratuitas"
       abertura="simples"
       titulo={<>Ferramentas grátis <em className="ol-em">para a indústria.</em></>}
-      lead="Calculadoras e diagnósticos para olhar a sua operação com números: CBS e IBS da reforma tributária, OEE, custo hora-máquina, Lei do Bem, o caminho de fomento à inovação e a maturidade da modernização. O resultado principal aparece na hora, com o método explicado; o detalhamento completo, com o seu nome e e-mail ou WhatsApp."
+      lead="Calculadoras e diagnósticos para olhar a sua operação com números: CBS e IBS da reforma tributária, OEE, custo hora-máquina, Lei do Bem, o caminho de fomento à inovação e a maturidade da modernização. O resultado principal aparece na hora, com o método explicado; o detalhamento completo, com o seu nome, e-mail e WhatsApp."
       acoes={
         <>
           <a className="ol-btn ol-btn--primary" href="/diagnostico-de-modernizacao">

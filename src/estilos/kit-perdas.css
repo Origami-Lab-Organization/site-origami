@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Calculadora de perdas de produção (Kit da Fábrica): barras das 6 grandes
+   perdas, relatório para a diretoria e a impressão só do relatório.
+   Só tokens de :root (styles.css).
+   ========================================================================== */
+
+.ol-perdas__ano {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: var(--ol-ink-2);
+}
+.ol-perdas__ano strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--ol-ink);
+}
+
+.ol-perdas__barras {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  list-style: none;
+}
+.ol-perdas__barras li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  align-items: baseline;
+}
+.ol-perdas__nome {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ol-ink);
+}
+.ol-perdas__nome small,
+.ol-perdas__valor small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ol-ink-3);
+}
+.ol-perdas__valor {
+  text-align: right;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ol-ink);
+}
+.ol-perdas__trilho {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--ol-light-hair);
+  overflow: hidden;
+}
+.ol-perdas__trilho > span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--ol-ink-3);
+  transition: width 0.35s ease;
+}
+.ol-perdas__barras li.is-maior .ol-perdas__trilho > span {
+  background: var(--ol-green-deep);
+}
+.ol-perdas__barras li.is-maior .ol-perdas__nome::after {
+  content: "maior perda";
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: rgb(46 232 168 / 0.16);
+  color: var(--ol-green-ink);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+/* ---- Relatório para a diretoria (na página, depois do contato) ---- */
+
+.ol-perdas-secao {
+  background: var(--ol-light);
+  color: var(--ol-ink);
+  scroll-margin-top: 80px;
+}
+.ol-perdas-secao__inner {
+  max-width: var(--ol-max);
+  margin: 0 auto;
+  padding: 0 var(--ol-gutter) clamp(40px, 5vw, 64px);
+}
+.ol-perdas-relatorio {
+  max-width: 860px;
+  padding: clamp(24px, 3.4vw, 44px);
+  border: 1px solid var(--ol-light-border);
+  border-radius: 18px;
+  background: var(--ol-white);
+  color: var(--ol-ink);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.ol-perdas-relatorio p + p,
+.ol-perdas-relatorio table + p {
+  margin-top: 12px;
+}
+.ol-perdas-relatorio h3 {
+  margin: 26px 0 8px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.ol-perdas-relatorio__rotulo {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ol-green-ink);
+}
+.ol-perdas-relatorio__titulo {
+  margin: 6px 0 10px;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.ol-perdas-relatorio__topo p {
+  color: var(--ol-ink-2);
+}
+.ol-perdas-relatorio__tabela {
+  width: 100%;
+  margin-top: 22px;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.ol-perdas-relatorio__tabela th,
+.ol-perdas-relatorio__tabela td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--ol-light-hair);
+  text-align: right;
+}
+.ol-perdas-relatorio__tabela th:first-child,
+.ol-perdas-relatorio__tabela td:nth-child(2) {
+  text-align: left;
+}
+.ol-perdas-relatorio__tabela thead th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ol-ink-3);
+}
+.ol-perdas-relatorio__tabela tbody th {
+  font-weight: 600;
+}
+.ol-perdas-relatorio__tabela tfoot th,
+.ol-perdas-relatorio__tabela tfoot td {
+  border-bottom: 0;
+  border-top: 2px solid var(--ol-ink);
+  font-weight: 800;
+}
+@media (max-width: 640px) {
+  .ol-perdas-relatorio__tabela {
+    display: block;
+    overflow-x: auto;
+  }
+}
+.ol-perdas-relatorio__premissas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 4px 24px;
+}
+.ol-perdas-relatorio__premissas > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--ol-light-rule);
+}
+.ol-perdas-relatorio__premissas dt {
+  color: var(--ol-ink-3);
+}
+.ol-perdas-relatorio__premissas dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.ol-perdas-relatorio__fonte {
+  margin-top: 22px;
+  font-size: 0.75rem;
+  color: var(--ol-ink-3);
+}
+.ol-perdas-relatorio__acoes {
+  margin-top: 24px;
+}
+
+/* ---- Impressão: só o relatório ----
+   A cópia de impressão fica direto no body (portal) e só aparece quando o
+   botão marca html[data-imprimir="perdas"]. Imprimir a página pelo menu do
+   navegador continua imprimindo a página inteira. */
+
+.ol-perdas-impressao {
+  display: none;
+}
+@media print {
+  html[data-imprimir="perdas"] body {
+    background: #fff;
+  }
+  html[data-imprimir="perdas"] body > :not(.ol-perdas-impressao) {
+    display: none !important;
+  }
+  html[data-imprimir="perdas"] .ol-perdas-impressao {
+    display: block;
+    color: #000;
+  }
+  html[data-imprimir="perdas"] .ol-perdas-relatorio {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font-size: 11pt;
+  }
+  html[data-imprimir="perdas"] .ol-perdas-relatorio__tabela {
+    display: table;
+  }
+}

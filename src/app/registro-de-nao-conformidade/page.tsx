@@ -224,7 +224,8 @@ export default function PaginaRegistroDeNaoConformidade() {
         </p>
         <p>
           Refugo e retrabalho também reduzem o fator qualidade do OEE, que compara peças boas com peças produzidas. A <a href="/calculadora-de-oee">calculadora de OEE</a>{" "}
-          mostra essa perda em peças e minutos, ao lado das perdas de disponibilidade e desempenho.
+          mostra essa perda em peças e minutos, ao lado das perdas de disponibilidade e desempenho. Em reais, com o custo de cada peça refugada e
+          retrabalhada, ela aparece na <a href="/kit-da-fabrica/calculadora-de-perdas-de-producao">calculadora de perdas de produção</a>.
         </p>
         <Nota>
           Mais RNCs nem sempre é pior. Quando a equipe passa a registrar o que antes ficava no corredor, o número sobe no começo. Acompanhe a tendência junto com refugo,

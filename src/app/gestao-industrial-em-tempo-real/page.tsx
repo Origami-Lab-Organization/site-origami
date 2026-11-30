@@ -510,7 +510,8 @@ export default function PaginaGestaoIndustrialEmTempoReal() {
                   </li>
                 </ul>
                 <p>
-                  Onde ainda é cedo: manutenção preditiva sem histórico de falhas, sequenciamento automático sem regras de programação escritas e qualquer projeto que comece pelo modelo em vez do problema.
+                  Onde ainda é cedo: manutenção preditiva sem histórico de falhas, sequenciamento automático sem regras de programação escritas e qualquer projeto que comece pelo modelo em vez do problema. O que já cabe no seu PCP aparece no{" "}
+                  <a href="/kit-da-fabrica/ia-para-pcp">diagnóstico de IA para PCP</a>.
                 </p>
                 <p>
                   {"Os casos de uso por área, com o nível de maturidade de cada um e como escolher o primeiro piloto, estão no guia "}<a href="/ia-na-industria">IA na indústria</a>{"."}

@@ -380,7 +380,7 @@ export function CalculadoraReformaTributaria() {
           descricao={
             liberado
               ? "A nota fiscal passa a levar os grupos de IBS e CBS, e o ERP precisa conhecer a classificação tributária de cada item. Deixe o contato: um especialista da Origami olha o seu caso e diz o que muda na emissão e nas integrações."
-              : "Deixe seu nome e e-mail ou WhatsApp para ver CBS, IBS estadual e IBS municipal separados, com alíquotas e a memória de cálculo da Receita. Um especialista da Origami recebe a operação e diz o que muda na emissão e nas integrações."
+              : "Deixe seu nome, e-mail e WhatsApp para ver CBS, IBS estadual e IBS municipal separados, com alíquotas e a memória de cálculo da Receita. Um especialista da Origami recebe a operação e diz o que muda na emissão e nas integrações."
           }
           rotuloBotao={liberado ? "Quero a análise" : "Ver o detalhamento"}
           dados={dadosDoLead}

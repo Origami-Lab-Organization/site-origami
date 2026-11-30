@@ -19,7 +19,7 @@ export function DetalheBloqueado({ ferramenta, oQueLibera, children }: { ferrame
       </div>
       <div className="ol-bloqueio__chamada">
         <p className="ol-bloqueio__titulo">{oQueLibera}</p>
-        <p className="ol-bloqueio__texto">Deixe seu nome e e-mail ou WhatsApp para ver o detalhamento completo, aqui mesmo.</p>
+        <p className="ol-bloqueio__texto">Deixe seu nome, e-mail e WhatsApp para ver o detalhamento completo, aqui mesmo.</p>
         <a className="ol-btn ol-btn--primary ol-bloqueio__botao" href={`#contato-${ferramenta}`}>
           Liberar o detalhamento
         </a>

@@ -1,4 +1,5 @@
-/* Contato do lead: basta e-mail ou WhatsApp. As mesmas regras valem no
+/* Contato do lead: e-mail e WhatsApp, os dois obrigatórios (decisão comercial de
+   30/11/2026: lead sem os dois não é trabalhado). As mesmas regras valem no
    navegador (antes de enviar) e no servidor (validação do lead). */
 
 export const EMAIL = /^[^\s@<>()[\],;:"]+@[^\s@<>()[\],;:"]+\.[a-z]{2,}$/i;
@@ -14,14 +15,21 @@ export function telefoneValido(valor: string): boolean {
   return (digitos.length === 12 || digitos.length === 13) && digitos.startsWith("55");
 }
 
-export type ProblemaDeContato = "falta-contato" | "email" | "telefone";
+export type ProblemaDeContato = "falta-email" | "email" | "falta-telefone" | "telefone";
 
-/** null quando há ao menos um contato válido e nenhum inválido preenchido. */
-export function problemaDeContato(email: string, telefone: string): ProblemaDeContato | null {
+/** Todos os problemas, na ordem dos campos. Vazio quando e-mail e WhatsApp são válidos. */
+export function problemasDeContato(email: string, telefone: string): ProblemaDeContato[] {
   const e = email.trim();
   const t = telefone.trim();
-  if (e && !emailValido(e)) return "email";
-  if (t && !telefoneValido(t)) return "telefone";
-  if (!e && !t) return "falta-contato";
-  return null;
+  const problemas: ProblemaDeContato[] = [];
+  if (!e) problemas.push("falta-email");
+  else if (!emailValido(e)) problemas.push("email");
+  if (!t) problemas.push("falta-telefone");
+  else if (!telefoneValido(t)) problemas.push("telefone");
+  return problemas;
+}
+
+/** O primeiro problema, para o aviso do formulário; null quando o contato está completo. */
+export function problemaDeContato(email: string, telefone: string): ProblemaDeContato | null {
+  return problemasDeContato(email, telefone)[0] ?? null;
 }

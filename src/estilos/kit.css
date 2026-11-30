@@ -1,0 +1,331 @@
+/* ==========================================================================
+   Kit da Fábrica: menu próprio (no topo escuro das páginas do Kit), cartões
+   "Continue no Kit" e o hub /kit-da-fabrica.
+   ========================================================================== */
+
+/* ---- Menu do Kit (dentro do .ol-page__hero, acima da trilha) ---- */
+
+.ol-kitnav {
+  display: flex;
+  align-items: center;
+  gap: 6px 18px;
+  margin-bottom: clamp(26px, 3.4vw, 40px);
+  padding: 6px 8px 6px 6px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--ol-border);
+  border-radius: 999px;
+  background: rgb(11 18 32 / 0.72);
+  backdrop-filter: blur(8px);
+}
+.ol-kitnav__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  background: rgb(46 232 168 / 0.1);
+  color: var(--ol-green-soft);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+.ol-kitnav__marca:hover,
+.ol-kitnav__marca[aria-current="page"] {
+  color: var(--ol-on-green);
+  background: var(--ol-green);
+}
+.ol-kitnav__selo {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ol-green);
+  color: var(--ol-on-green);
+  font-size: 0.6875rem;
+  font-weight: 800;
+}
+.ol-kitnav__marca:hover .ol-kitnav__selo,
+.ol-kitnav__marca[aria-current="page"] .ol-kitnav__selo {
+  background: var(--ol-on-green);
+  color: var(--ol-green);
+}
+.ol-kitnav__lista {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ol-kitnav__lista::-webkit-scrollbar {
+  display: none;
+}
+.ol-kitnav__link {
+  display: block;
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: var(--ol-text-3);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s, background-color 0.2s;
+}
+.ol-kitnav__link:hover {
+  color: var(--ol-text);
+  background: var(--ol-surface-hi);
+}
+.ol-kitnav__link[aria-current="page"] {
+  color: var(--ol-text);
+  background: var(--ol-surface-hi);
+  box-shadow: inset 0 0 0 1px rgb(46 232 168 / 0.35);
+}
+@media (max-width: 720px) {
+  .ol-kitnav {
+    border-radius: 20px;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 6px;
+  }
+  .ol-kitnav__lista {
+    width: 100%;
+  }
+}
+
+/* ---- Continue no Kit (fim das páginas de ferramenta) ---- */
+
+.ol-kitmais {
+  background: var(--ol-white);
+  color: var(--ol-ink);
+}
+.ol-kitmais__inner {
+  max-width: var(--ol-max);
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 88px) var(--ol-gutter);
+}
+.ol-kitmais__rotulo {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ol-green-ink);
+}
+.ol-kitmais__titulo {
+  margin: 8px 0 26px;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.028em;
+}
+.ol-kitmais__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 16px;
+  list-style: none;
+}
+.ol-kitmais__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 22px 24px;
+  border: 1px solid var(--ol-light-border);
+  border-radius: 18px;
+  background: var(--ol-light);
+  color: var(--ol-ink);
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ol-kitmais__card:hover {
+  color: var(--ol-ink);
+  border-color: var(--ol-green-deep);
+  transform: translateY(-2px);
+}
+.ol-kitmais__trilha {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ol-ink-3);
+}
+.ol-kitmais__card b {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.ol-kitmais__card > span:last-child {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ol-ink-3);
+}
+.ol-kitmais__todas {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  font-weight: 600;
+  color: var(--ol-green-ink);
+}
+
+/* ---- Hub /kit-da-fabrica ---- */
+
+.ol-kit__novo {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ol-green);
+  color: var(--ol-on-green);
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.ol-kit {
+  background: var(--ol-light);
+  color: var(--ol-ink);
+}
+.ol-kit__inner {
+  max-width: var(--ol-max);
+  margin: 0 auto;
+  padding: clamp(60px, 8vw, 104px) var(--ol-gutter) clamp(40px, 5vw, 64px);
+}
+.ol-kit__trilha + .ol-kit__trilha {
+  margin-top: clamp(48px, 6vw, 80px);
+  padding-top: clamp(40px, 5vw, 64px);
+  border-top: 1px solid var(--ol-light-rule);
+}
+.ol-kit__cabeca {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 12px 48px;
+  align-items: end;
+  margin-bottom: 26px;
+}
+@media (max-width: 860px) {
+  .ol-kit__cabeca {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ol-kit__numero {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ol-green-ink);
+}
+.ol-kit__pergunta {
+  font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.ol-kit__pergunta .ol-em {
+  font-family: var(--ol-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ol-green-ink);
+}
+.ol-kit__texto {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ol-ink-2);
+}
+.ol-kit__grade {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+@media (max-width: 1000px) {
+  .ol-kit__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .ol-kit__grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ol-kit__libera {
+  display: flex;
+  gap: 8px;
+  margin: -8px 0 22px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--ol-light-rule);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ol-ink-2);
+}
+.ol-kit__libera svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ol-green-ink);
+}
+
+/* Como funciona: três passos numa faixa escura, entre as trilhas e a FAQ. */
+.ol-kitpassos {
+  background: var(--ol-bg);
+  color: var(--ol-text);
+}
+.ol-kitpassos__inner {
+  max-width: var(--ol-max);
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 96px) var(--ol-gutter);
+}
+.ol-kitpassos__titulo {
+  max-width: 22ch;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.ol-kitpassos__titulo .ol-em {
+  font-family: var(--ol-serif);
+  font-weight: 400;
+  color: var(--ol-green-soft);
+}
+.ol-kitpassos__lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  counter-reset: passo;
+}
+@media (max-width: 860px) {
+  .ol-kitpassos__lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ol-kitpassos__lista li {
+  counter-increment: passo;
+  padding: 24px;
+  border: 1px solid var(--ol-border);
+  border-radius: 18px;
+  background: var(--ol-panel);
+}
+.ol-kitpassos__lista li::before {
+  content: "0" counter(passo);
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--ol-serif);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--ol-green);
+}
+.ol-kitpassos__lista b {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.0625rem;
+  letter-spacing: -0.015em;
+}
+.ol-kitpassos__lista span {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ol-text-2);
+}

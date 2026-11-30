@@ -292,7 +292,9 @@ export default function PaginaApontamentoDeProducao() {
                   </li>
                   <li>
                     <strong>Estoque.</strong>
-                    {" Quando o apontamento falha, o estoque do sistema deixa de bater com o físico e o inventário vira evento."}
+                    {" Quando o apontamento falha, o estoque do sistema deixa de bater com o físico e o "}
+                    <a href="/kit-da-fabrica/inventario-de-estoque">inventário</a>
+                    {" vira evento."}
                   </li>
                 </ul>
                 <p>Por isso o problema do apontamento em papel não fica no chão de fábrica. Ele sobe.</p>

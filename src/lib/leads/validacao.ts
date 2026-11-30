@@ -1,15 +1,15 @@
 /* Validação do lead que chega pelo site (ferramentas e formulários próprios).
-   Tudo o que vem do navegador é tratado como não confiável. Contato: basta
-   e-mail ou WhatsApp (as ferramentas liberam o detalhamento com um dos dois). */
+   Tudo o que vem do navegador é tratado como não confiável. Contato: e-mail e
+   WhatsApp, os dois obrigatórios (regras em contato.ts). */
 
-import { problemaDeContato } from "./contato";
+import { problemasDeContato } from "./contato";
 
 export type Lead = {
   nome: string;
-  email?: string;
+  email: string;
   empresa?: string;
   cargo?: string;
-  telefone?: string;
+  telefone: string;
   mensagem?: string;
   /** Ferramenta ou formulário de onde o lead veio (ex.: "calculadora-de-oee"). */
   ferramenta: string;
@@ -57,8 +57,9 @@ function textos(valor: unknown): Record<string, string> {
 function errosObrigatorios(e: Entrada): string[] {
   const erros: string[] = [];
   if (texto(e.nome, 120).length < 2) erros.push("nome");
-  const contato = problemaDeContato(texto(e.email, 254), texto(e.telefone, 40));
-  if (contato) erros.push(contato === "falta-contato" ? "contato" : contato);
+  for (const problema of problemasDeContato(texto(e.email, 254), texto(e.telefone, 40))) {
+    erros.push(problema === "falta-email" || problema === "email" ? "email" : "telefone");
+  }
   if (!SLUG.test(texto(e.ferramenta, 60))) erros.push("ferramenta");
   if (e.consentimento !== true) erros.push("consentimento");
   return erros;
@@ -73,10 +74,10 @@ export function validarLead(entrada: unknown): ResultadoDaValidacao {
     ok: true,
     lead: {
       nome: texto(e.nome, 120),
-      email: opcional(e.email, 254)?.toLowerCase(),
+      email: texto(e.email, 254).toLowerCase(),
       empresa: opcional(e.empresa, 160),
       cargo: opcional(e.cargo, 120),
-      telefone: opcional(e.telefone, 40),
+      telefone: texto(e.telefone, 40),
       mensagem: opcional(e.mensagem, 2000),
       ferramenta: texto(e.ferramenta, 60),
       pagina: texto(e.pagina, 200) || "/",
