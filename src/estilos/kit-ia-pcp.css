@@ -1,0 +1,129 @@
+/* ==========================================================================
+   IA para PCP (/kit-da-fabrica/ia-para-pcp): status de cada uso de IA e o
+   kit de prompts. Só tokens de :root (styles.css); camada clara, como .ol-tool.
+   ========================================================================== */
+
+/* ---- Usos de IA no resultado ---- */
+
+.ol-iapcp__faz {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ol-ink-3);
+}
+.ol-iapcp__uso--depois .ol-fom__selo {
+  background: rgb(196 144 26 / 0.14);
+  color: var(--ol-amber-ink);
+}
+.ol-iapcp__uso--ainda-nao {
+  background: var(--ol-light);
+}
+
+/* ---- Kit de prompts ---- */
+
+.ol-iapcp {
+  background: var(--ol-light);
+  color: var(--ol-ink);
+  scroll-margin-top: 80px;
+}
+.ol-iapcp__inner {
+  max-width: var(--ol-max);
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) var(--ol-gutter) clamp(48px, 6vw, 80px);
+}
+.ol-iapcp__titulo {
+  margin: 12px 0 14px;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.ol-iapcp__titulo .ol-em {
+  font-family: var(--ol-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ol-green-ink);
+}
+.ol-iapcp__lead {
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ol-ink-2);
+}
+.ol-iapcp .ol-note {
+  max-width: 88ch;
+}
+.ol-iapcp__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  padding: 18px 20px;
+  font-size: 0.9375rem;
+  color: var(--ol-ink-2);
+}
+.ol-iapcp__grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+  list-style: none;
+}
+@media (max-width: 860px) {
+  .ol-iapcp__grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ol-iapcp__prompt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(20px, 2.2vw, 26px);
+  border: 1px solid var(--ol-light-border);
+  border-radius: 18px;
+  background: var(--ol-white);
+}
+.ol-iapcp__nome {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.ol-iapcp__quando {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ol-ink-3);
+}
+.ol-iapcp__colar {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--ol-light-rule);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ol-ink-2);
+}
+.ol-iapcp__colar span {
+  font-weight: 700;
+  color: var(--ol-green-ink);
+}
+.ol-iapcp__texto {
+  margin-top: 14px;
+  max-height: 300px;
+  overflow: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--ol-light-border);
+  border-radius: 12px;
+  background: var(--ol-light);
+  font-family: var(--ol-sans);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--ol-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ol-iapcp__copiar {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 10px 18px;
+  font-size: 0.875rem;
+}

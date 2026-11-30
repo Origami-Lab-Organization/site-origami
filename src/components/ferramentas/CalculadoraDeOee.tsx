@@ -192,7 +192,7 @@ export function CalculadoraDeOee() {
           descricao={
             liberado
               ? "Envie o OEE que você acabou de calcular para um especialista avaliar com você onde vale aprofundar a medição. A conta segue junto ao contato. Você também recebe acesso à planilha em Excel para acompanhar os próximos turnos."
-              : "Deixe seu nome e e-mail ou WhatsApp para ver disponibilidade, desempenho, qualidade e quanto cada perda custa em minutos e em peças, e baixar a planilha em Excel. O resultado também chega a um especialista da Origami."
+              : "Deixe seu nome, e-mail e WhatsApp para ver disponibilidade, desempenho, qualidade e quanto cada perda custa em minutos e em peças, e baixar a planilha em Excel. O resultado também chega a um especialista da Origami."
           }
           rotuloBotao={liberado ? "Quero analisar meu OEE" : "Ver o detalhamento"}
           dados={dadosParaOLead(entradas, resultado)}

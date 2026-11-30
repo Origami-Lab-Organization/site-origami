@@ -150,7 +150,7 @@ export function DiagnosticoDeModernizacao() {
             descricao={
               liberado
                 ? "Um especialista da Origami Lab olha as suas respostas e volta com o que está por trás de cada frente e um primeiro passo concreto. Sem compromisso."
-                : "Deixe seu nome e e-mail ou WhatsApp para ver a pontuação em cada frente e as três prioridades por onde começar. Um especialista da Origami recebe as respostas e volta com um primeiro passo, sem compromisso."
+                : "Deixe seu nome, e-mail e WhatsApp para ver a pontuação em cada frente e as três prioridades por onde começar. Um especialista da Origami recebe as respostas e volta com um primeiro passo, sem compromisso."
             }
             rotuloBotao={liberado ? "Quero a leitura do especialista" : "Ver o diagnóstico completo"}
             dados={dadosDoLead(resultado, respostas)}

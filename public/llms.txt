@@ -109,10 +109,63 @@ serviço: https://www.origamilab.com.br/desenvolvimento-de-software
   custos e integração com ERP em fundição e usinagem. Guia de avaliação;
   não apresenta um case metalúrgico da Origami.
 
+## Kit da Fábrica
+
+Ferramentas gratuitas para quem toca a produção de uma indústria (PCP,
+produção, almoxarifado, suprimentos, qualidade e controladoria): perdas,
+estoque e PCP com os números da própria fábrica. As contas rodam no
+navegador; a planilha colada na curva ABC não sai do computador. O resultado
+principal aparece na tela e o detalhamento, as planilhas e os relatórios são
+liberados com nome, e-mail e WhatsApp. Hub:
+https://www.origamilab.com.br/kit-da-fabrica
+
+- [Calculadora de perdas de produção](https://www.origamilab.com.br/kit-da-fabrica/calculadora-de-perdas-de-producao):
+  perda de um mês em reais pelas 6 grandes perdas do TPM (quebras, setup e
+  ajustes, pequenas paradas, velocidade reduzida, refugo e retrabalho, perdas
+  de partida). Perdas de tempo valem horas × custo da hora planejada; perdas
+  de peça, peças × custo. A margem perdida entra à parte, como custo de
+  oportunidade, só quando a linha vende tudo o que produz. Explica como
+  calcular perdas de produção, as 7 e 8 perdas do lean, índice de refugo e
+  custo da não qualidade, com relatório imprimível para a diretoria.
+- [Curva ABC de estoque](https://www.origamilab.com.br/kit-da-fabrica/curva-abc-de-estoque):
+  a pessoa cola as colunas do Excel ou abre o CSV do ERP (código, descrição,
+  consumo no período, custo unitário, saldo) e recebe a curva ABC por valor
+  de consumo (cortes 80/95 ajustáveis), os itens sem giro, o capital parado,
+  a cobertura em meses, o giro e o custo de carregar o estoque parado, com
+  CSV tratado para baixar. Explica como fazer a curva ABC no Excel e a
+  análise ABC e XYZ.
+- [Estoque de segurança e ponto de pedido](https://www.origamilab.com.br/kit-da-fabrica/estoque-de-seguranca-e-ponto-de-pedido):
+  ES = z × √(LT × σd² + d² × σLT²) e PP = d × LT + ES, com consumo por dia,
+  por mês ou pelo histórico mensal colado, prazo do fornecedor e sua
+  variação, e nível de serviço de 90% a 99,9%. Mostra estoque máximo e médio,
+  o custo da reserva por nível de serviço, por que o método "consumo máximo
+  menos médio" erra, exemplo resolvido e planilha em Excel com fórmulas.
+- [Inventário de estoque](https://www.origamilab.com.br/kit-da-fabrica/inventario-de-estoque):
+  calculadora de acuracidade de estoque por item e por valor, passo a passo
+  do inventário, inventário periódico e rotativo (cíclico) pela curva ABC,
+  checklist do inventário de fim de ano e planilha de inventário em Excel
+  (contagem, recontagem, divergência, acuracidade e plano rotativo). Sobre a
+  obrigação fiscal, segue o Guia Prático da EFD ICMS/IPI (Bloco H com o
+  inventário de 31/12 na escrituração de fevereiro), conferido em 30/11/2026,
+  e manda confirmar com a contabilidade.
+- [IA para PCP](https://www.origamilab.com.br/kit-da-fabrica/ia-para-pcp):
+  diagnóstico de 10 perguntas sobre o dado que o PCP já tem (carteira,
+  roteiros, apontamento, histórico, onde se programa, paradas, estoque,
+  integração com o ERP) e oito usos de IA classificados como "dá para começar
+  já", "depois de arrumar o dado" ou "ainda não": previsão de demanda,
+  programação assistida, leitura de pedidos, resumo da reunião diária,
+  previsão de atraso, assistente de prazo de pedido, apontamento por voz ou
+  WhatsApp e manutenção preditiva. Inclui um kit de 10 prompts de PCP para
+  ChatGPT, Claude, Copilot ou Gemini, com o aviso de não colar dado sensível
+  em ferramenta pública.
+
+Também fazem parte do Kit a calculadora de OEE e a de custo hora-máquina,
+descritas abaixo.
+
 ## Ferramentas gratuitas
 
 Calculadoras e diagnósticos gratuitos: o resultado principal aparece na tela
-e o detalhamento é liberado com nome e e-mail ou WhatsApp; o método fica
+e o detalhamento é liberado com nome, e-mail e WhatsApp; o método fica
 explicado na própria página. Hub: https://www.origamilab.com.br/ferramentas
 
 - [Calculadora da reforma tributária](https://www.origamilab.com.br/calculadora-reforma-tributaria):

@@ -10,6 +10,15 @@ export const FRENTES = {
     servico: { href: "/integracao-erp-chao-de-fabrica", rotulo: "Como integramos produção e ERP" },
     prova: { href: "/apontamento-de-producao", rotulo: "O que muda com apontamento digital" },
   },
+  estoque: {
+    nome: "Estoque e suprimentos",
+    titulo: "A planilha mostra o estoque de hoje. O sistema mantém ele certo amanhã.",
+    descricao: "Ligue consumo, compras e ERP para o ponto de pedido, a curva ABC e o inventário saírem do dado real, sem planilha paralela.",
+    entregas: ["Movimentos de estoque conferidos com o ERP.", "Ponto de pedido e alertas a partir do consumo real.", "Inventário rotativo com divergência tratada na hora."],
+    ferramenta: { href: "/kit-da-fabrica/curva-abc-de-estoque", rotulo: "Fazer a curva ABC do estoque" },
+    servico: { href: "/desenvolvimento-de-software", rotulo: "Como funciona o Studio de Produto" },
+    prova: { href: "/integracao-erp-chao-de-fabrica", rotulo: "Como ligamos operação e ERP" },
+  },
   sistemas: {
     nome: "Software e integração",
     titulo: "O processo não precisa continuar preso à planilha.",
@@ -54,6 +63,10 @@ const PAGINAS_POR_FRENTE: Record<string, Frente> = {
   "/fomento-a-inovacao": "inovacao", "/finep": "inovacao", "/finep-inovacred": "inovacao",
   "/bndes-mais-inovacao": "inovacao", "/embrapii": "inovacao",
   "/calculadora-reforma-tributaria": "tributaria",
+  "/kit-da-fabrica": "producao", "/kit-da-fabrica/calculadora-de-perdas-de-producao": "producao",
+  "/kit-da-fabrica/ia-para-pcp": "producao",
+  "/kit-da-fabrica/curva-abc-de-estoque": "estoque", "/kit-da-fabrica/estoque-de-seguranca-e-ponto-de-pedido": "estoque",
+  "/kit-da-fabrica/inventario-de-estoque": "estoque",
 };
 
 export function frenteDaPagina(caminho: string): Frente {

@@ -10,6 +10,7 @@ function leadValido(extra: Record<string, unknown> = {}) {
   return {
     nome: "  Ana   Souza ",
     email: "Ana@Empresa.com.br",
+    telefone: "(37) 99999-1234",
     empresa: "Fundição Exemplo",
     cargo: "Diretora industrial",
     ferramenta: "calculadora-de-oee",
@@ -47,7 +48,7 @@ test("lead válido sai normalizado; dados aninhados e lixo são descartados", ()
   assert.equal(r.lead.email, "ana@empresa.com.br");
   assert.deepEqual(r.lead.dados, { faturamento: "R$ 50 a 100 mi", funcionarios: 180, oee: 61.4, turnos: true });
   assert.equal(r.lead.origem.canal, "busca_organica");
-  assert.equal(r.lead.telefone, undefined);
+  assert.equal(r.lead.telefone, "(37) 99999-1234");
 });
 
 test("campos obrigatórios e consentimento explícito", () => {
@@ -178,36 +179,34 @@ test("Resend recusando ou rede caindo: 502", async () => {
   }
 });
 
-/* ------------------------------------------- contato: e-mail ou WhatsApp */
+/* ------------------------------------------- contato: e-mail e WhatsApp */
 
-test("basta o WhatsApp: lead sem e-mail e sem empresa é aceito", () => {
-  const r = validarLead(leadValido({ email: "", empresa: "", telefone: "(37) 99999-1234" }));
-  assert.equal(r.ok, true);
-  if (!r.ok) return;
-  assert.equal(r.lead.email, undefined);
-  assert.equal(r.lead.empresa, undefined);
-  assert.equal(r.lead.telefone, "(37) 99999-1234");
+test("sem WhatsApp o lead é recusado, mesmo com e-mail válido", () => {
+  assert.deepEqual(validarLead(leadValido({ telefone: "" })), { ok: false, erros: ["telefone"] });
 });
 
-test("sem e-mail e sem WhatsApp, o erro é de contato", () => {
-  const r = validarLead(leadValido({ email: " ", telefone: "" }));
-  assert.deepEqual(r, { ok: false, erros: ["contato"] });
+test("sem e-mail o lead é recusado, mesmo com WhatsApp válido", () => {
+  assert.deepEqual(validarLead(leadValido({ email: " " })), { ok: false, erros: ["email"] });
 });
 
-test("WhatsApp preenchido errado é recusado mesmo com e-mail válido", () => {
+test("sem nenhum dos dois, os dois erros aparecem", () => {
+  assert.deepEqual(validarLead(leadValido({ email: "", telefone: "" })), { ok: false, erros: ["email", "telefone"] });
+});
+
+test("WhatsApp preenchido errado é recusado", () => {
   assert.deepEqual(validarLead(leadValido({ telefone: "1234" })), { ok: false, erros: ["telefone"] });
   assert.equal(validarLead(leadValido({ telefone: "+55 37 99999-1234" })).ok, true);
   assert.equal(validarLead(leadValido({ telefone: "3732221234" })).ok, true);
-  assert.deepEqual(validarLead(leadValido({ email: "", telefone: "44 99999-1234 9" })), { ok: false, erros: ["telefone"] });
+  assert.deepEqual(validarLead(leadValido({ telefone: "44 99999-1234 9" })), { ok: false, erros: ["telefone"] });
 });
 
-test("e-mail do lead só com WhatsApp: sem reply_to e com o número no corpo", async () => {
+test("e-mail ao comercial: reply_to no lead e WhatsApp no corpo", async () => {
   const chamadas: { url: string; corpo: Record<string, unknown> }[] = [];
-  const r = await receberLead(leadValido({ email: "", empresa: "", telefone: "37999991234" }), deps({}, chamadas));
+  const r = await receberLead(leadValido({ empresa: "", telefone: "37999991234" }), deps({}, chamadas));
   assert.equal(r.status, 200);
-  assert.equal("reply_to" in chamadas[0].corpo, false);
+  assert.equal(chamadas[0].corpo.reply_to, "ana@empresa.com.br");
   assert.match(String(chamadas[0].corpo.text), /WhatsApp: 37999991234/);
-  assert.match(String(chamadas[0].corpo.html), /responda pelo número abaixo/);
+  assert.match(String(chamadas[0].corpo.text), /E-mail: ana@empresa\.com\.br/);
   assert.match(String(chamadas[0].corpo.subject), /Ana Souza/);
 });
 

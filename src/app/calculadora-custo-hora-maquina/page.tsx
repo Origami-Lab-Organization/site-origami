@@ -201,6 +201,8 @@ export default function PaginaCalculadoraCustoHoraMaquina() {
         <p>
           Com o tempo de ciclo, a capacidade sai da mesma conta: peças por hora = 60 ÷ tempo de ciclo em minutos, e peças por ano = peças por hora × horas produtivas.
           A diferença entre a capacidade nominal (todas as horas pagas) e a efetiva (só as produtivas) é a mesma ociosidade que encarece a hora.
+          Multiplicado pelas horas paradas e lentas do mês, esse custo da hora mostra quanto as perdas custam; é a conta da{" "}
+          <a href="/kit-da-fabrica/calculadora-de-perdas-de-producao">calculadora de perdas de produção</a>.
         </p>
         <p>Para a capacidade de uma linha ou da fábrica, a conta é feita no gargalo: a máquina de menor capacidade efetiva limita as outras.</p>
 

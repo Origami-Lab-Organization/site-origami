@@ -260,7 +260,7 @@ export function CalculadoraHoraMaquina() {
           descricao={
             liberado
               ? "Um especialista da Origami Lab revisa a conta com você e mostra como medir o aproveitamento real das máquinas, em vez de estimar."
-              : "Deixe seu nome e e-mail ou WhatsApp para ver quanto cada item pesa na hora, o efeito da ociosidade e a capacidade em peças por hora. A conta também chega a um especialista da Origami."
+              : "Deixe seu nome, e-mail e WhatsApp para ver quanto cada item pesa na hora, o efeito da ociosidade e a capacidade em peças por hora. A conta também chega a um especialista da Origami."
           }
           rotuloBotao={liberado ? "Quero revisar meu custo" : "Ver a composição"}
           dados={dadosDoLead(resultado, entrada)}

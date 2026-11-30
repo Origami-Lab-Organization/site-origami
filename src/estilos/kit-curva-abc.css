@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Curva ABC de estoque (/kit-da-fabrica/curva-abc-de-estoque): caixa de colar
+   a planilha, classes, gráfico da curva e listas liberadas com o contato.
+   Só tokens de :root (styles.css).
+   ========================================================================== */
+
+.ol-abc__colar {
+  margin-top: 22px;
+}
+.ol-abc__colar textarea {
+  min-height: 210px;
+  resize: vertical;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: 14;
+}
+
+.ol-abc__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.ol-abc__botao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--ol-light-border);
+  border-radius: 999px;
+  background: var(--ol-white);
+  color: var(--ol-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.ol-abc__botao:hover {
+  border-color: var(--ol-green-deep);
+}
+.ol-abc__botao:focus-within,
+.ol-abc__botao:focus-visible {
+  outline: 2px solid var(--ol-green-deep);
+  outline-offset: 2px;
+}
+.ol-abc__botao[disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+.ol-abc__arquivo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+.ol-abc__aviso {
+  flex-basis: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgb(196 144 26 / 0.12);
+  color: var(--ol-amber-ink);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.ol-abc__leitura {
+  margin-top: 14px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ol-ink-3);
+}
+.ol-abc__leitura strong {
+  color: var(--ol-ink);
+}
+
+/* ---- Classes A, B e C ---- */
+
+.ol-abc__classes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+@media (max-width: 420px) {
+  .ol-abc__classes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ol-abc__classe {
+  position: relative;
+  padding: 14px 14px 14px 16px;
+  border-radius: 12px;
+  background: var(--ol-light);
+  border-left: 4px solid var(--ol-ink-3);
+}
+.ol-abc__classe--a {
+  border-left-color: var(--ol-green-deep);
+}
+.ol-abc__classe--b {
+  border-left-color: var(--ol-amber);
+}
+.ol-abc__letra {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: var(--ol-ink-3);
+}
+.ol-abc__classe b {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ol-ink);
+  font-variant-numeric: tabular-nums;
+}
+.ol-abc__classe > span:last-child {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ol-ink-3);
+}
+
+/* ---- Gráfico da curva ---- */
+
+.ol-abc__grafico {
+  margin: 20px 0 0;
+}
+.ol-abc__grafico svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ol-abc__grafico figcaption {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--ol-ink-3);
+}
+.ol-abc__faixa--a {
+  fill: rgb(29 122 98 / 0.09);
+}
+.ol-abc__faixa--b {
+  fill: rgb(196 144 26 / 0.09);
+}
+.ol-abc__area {
+  fill: rgb(29 122 98 / 0.12);
+}
+.ol-abc__linha {
+  fill: none;
+  stroke: var(--ol-green-deep);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.ol-abc__eixo {
+  stroke: var(--ol-light-rule);
+  stroke-width: 1;
+}
+.ol-abc__rotulo {
+  fill: var(--ol-ink-3);
+  font-size: 10px;
+}
+.ol-abc__letra-grafico {
+  fill: var(--ol-ink-2);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ol-abc__baixar {
+  margin-top: 18px;
+}
+.ol-abc__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ol-green-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* ---- Listas (liberadas com o contato) ---- */
+
+.ol-abc__listas {
+  max-width: var(--ol-max);
+  margin: 0 auto;
+  padding: 0 var(--ol-gutter) clamp(32px, 5vw, 56px);
+  display: grid;
+  gap: clamp(28px, 4vw, 44px);
+}
+.ol-abc__lista h3 {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ol-ink);
+}
+.ol-abc__lista h3 span {
+  font-weight: 500;
+  color: var(--ol-ink-3);
+}
+.ol-abc__lista > p {
+  margin-top: 6px;
+  max-width: 70ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ol-ink-2);
+}
+.ol-abc__lista .ol-tablewrap {
+  margin-top: 14px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+.ol-abc__lista .ol-table {
+  font-size: 0.875rem;
+}
+.ol-abc__lista .ol-table th,
+.ol-abc__lista .ol-table td {
+  padding: 10px 14px;
+}
+.ol-abc__lista .ol-table td:not(:first-child) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ol-abc__lista thead th {
+  position: sticky;
+  top: 0;
+}
+.ol-abc__desc {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ol-ink-3);
+}
+.ol-abc__mais {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--ol-ink-3);
+}

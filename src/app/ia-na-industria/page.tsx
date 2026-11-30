@@ -201,7 +201,8 @@ export default function PaginaIaNaIndustria() {
           </li>
           <li>
             <strong>Otimizar o planejamento da produção com IA</strong> quando o próprio planejamento vive numa planilha que só uma pessoa entende. O passo anterior está em{" "}
-            <a href="/planejamento-de-producao">software para PCP</a>.
+            <a href="/planejamento-de-producao">software para PCP</a>. Para ver quais usos de IA já cabem no seu PCP, faça o{" "}
+            <a href="/kit-da-fabrica/ia-para-pcp">diagnóstico de IA para PCP</a>.
           </li>
           <li>
             <strong>Assistente genérico sem acesso ao dado da empresa.</strong> Responde bem sobre o mundo e mal sobre a operação.

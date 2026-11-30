@@ -92,7 +92,7 @@ export default function PaginaDiagnosticoDeModernizacao() {
       lead={
         <>
           Onze perguntas, cerca de três minutos. O diagnóstico mede a maturidade da sua operação em cinco frentes (dados e indicadores, integração entre sistemas,
-          sistemas legados, processos manuais e prontidão para IA) e aponta <strong>as três por onde começar</strong>. A maturidade geral aparece na hora; a pontuação por frente e as prioridades, com o seu nome e e-mail ou WhatsApp.
+          sistemas legados, processos manuais e prontidão para IA) e aponta <strong>as três por onde começar</strong>. A maturidade geral aparece na hora; a pontuação por frente e as prioridades, com o seu nome, e-mail e WhatsApp.
         </>
       }
       acoes={

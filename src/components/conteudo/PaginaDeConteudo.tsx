@@ -45,6 +45,8 @@ type Props = {
   faqNaPagina?: boolean;
   /** Item do menu marcado como atual. */
   ativo?: "cases" | "ferramentas" | "guias";
+  /** Faixa acima da trilha (ex.: o menu do Kit da Fábrica). */
+  faixa?: ReactNode;
   children: ReactNode;
 };
 
@@ -88,6 +90,7 @@ export function PaginaDeConteudo({
   dados,
   faqNaPagina = true,
   ativo,
+  faixa,
   children,
 }: Props) {
   const emCartao = abertura === "resposta";
@@ -99,6 +102,7 @@ export function PaginaDeConteudo({
         <header className="ol-page__hero">
           <div className="ol-page__glow" aria-hidden="true" />
           <div className="ol-page__inner">
+            {faixa}
             <Trilha migalhas={migalhas} />
             <div className={emCartao ? "ol-page__grid" : "ol-page__grid ol-page__grid--simples"}>
               <div className="ol-page__intro">

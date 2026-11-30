@@ -28,8 +28,7 @@ type Linha = [string, string];
 
 function contato(lead: Lead): Linha[] {
   const linhas: Linha[] = [["Nome", lead.nome]];
-  if (lead.email) linhas.push(["E-mail", lead.email]);
-  if (lead.telefone) linhas.push(["WhatsApp", lead.telefone]);
+  linhas.push(["E-mail", lead.email], ["WhatsApp", lead.telefone]);
   if (lead.empresa) linhas.push(["Empresa", lead.empresa]);
   if (lead.cargo) linhas.push(["Cargo", lead.cargo]);
   return linhas;
@@ -65,7 +64,7 @@ function blocoTexto(titulo: string, linhas: Linha[]): string {
 
 export function montarEmail(lead: Lead, leadId: string) {
   const assunto = `Lead do site: ${lead.empresa ?? lead.nome} (${lead.ferramenta})`;
-  const comoResponder = lead.email ? "Responder este e-mail fala direto com a pessoa." : "A pessoa deixou só o WhatsApp: responda pelo número abaixo.";
+  const comoResponder = "Responder este e-mail fala direto com a pessoa; o WhatsApp está abaixo.";
   const secoes: [string, Linha[]][] = [
     ["Contato", contato(lead)],
     ["Respostas", respostas(lead)],

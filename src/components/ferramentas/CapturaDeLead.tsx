@@ -9,9 +9,9 @@ import { CampoSelecao } from "./campos";
 import { liberarDetalhamento } from "./liberacao";
 
 /* Formulário de contato das ferramentas. O número principal do resultado fica
-   aberto; o detalhamento é liberado quando a pessoa deixa nome e e-mail ou
-   WhatsApp (um dos dois basta). Envia para /api/lead; se falhar, oferece
-   WhatsApp e não libera. */
+   aberto; o detalhamento é liberado quando a pessoa deixa nome, e-mail e
+   WhatsApp (os dois contatos são obrigatórios). Envia para /api/lead; se
+   falhar, libera o detalhamento e oferece o WhatsApp. */
 
 type Valor = string | number | boolean;
 
@@ -38,8 +38,9 @@ type Props = {
 type Estado = "livre" | "enviando" | "enviado" | "falhou";
 
 const AVISO_DE_CONTATO: Record<ProblemaDeContato, string> = {
-  "falta-contato": "Informe e-mail ou WhatsApp: um dos dois basta.",
+  "falta-email": "Informe o e-mail: é por ele que o detalhamento e o especialista chegam até você.",
   email: "Confira o e-mail: parece incompleto.",
+  "falta-telefone": "Informe o WhatsApp com DDD: o especialista usa para combinar a conversa.",
   telefone: "Confira o WhatsApp: use DDD e número, só com dígitos ou no formato (37) 99999-1234.",
 };
 
@@ -189,15 +190,15 @@ export function CapturaDeLead({ ferramenta, titulo, descricao, rotuloBotao, dado
         </div>
         <div className="ol-field">
           <label className="ol-field__label" htmlFor={`${base}-email`}>E-mail</label>
-          <input id={`${base}-email`} className="ol-input" name="email" type="email" autoComplete="email" aria-describedby={`${base}-contato`} onInput={() => setAviso(null)} />
+          <input id={`${base}-email`} className="ol-input" name="email" type="email" autoComplete="email" required aria-describedby={`${base}-contato`} onInput={() => setAviso(null)} />
         </div>
         <div className="ol-field">
           <label className="ol-field__label" htmlFor={`${base}-telefone`}>WhatsApp</label>
-          <input id={`${base}-telefone`} className="ol-input" name="telefone" type="tel" inputMode="tel" autoComplete="tel" placeholder="(37) 99999-1234" aria-describedby={`${base}-contato`} onInput={() => setAviso(null)} />
+          <input id={`${base}-telefone`} className="ol-input" name="telefone" type="tel" inputMode="tel" autoComplete="tel" required placeholder="(37) 99999-1234" aria-describedby={`${base}-contato`} onInput={() => setAviso(null)} />
         </div>
       </div>
       <p className={aviso ? "ol-lead__contato ol-lead__contato--erro" : "ol-lead__contato"} id={`${base}-contato`} role={aviso ? "alert" : undefined}>
-        {aviso ? AVISO_DE_CONTATO[aviso] : "E-mail ou WhatsApp: um dos dois basta."}
+        {aviso ? AVISO_DE_CONTATO[aviso] : "E-mail e WhatsApp com DDD. Não enviamos spam nem passamos o seu contato adiante."}
       </p>
       {pedirPorte || !contatoEssencial ? (
         <fieldset className="ol-lead__opcionais">

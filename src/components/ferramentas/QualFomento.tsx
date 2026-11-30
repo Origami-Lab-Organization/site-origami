@@ -184,7 +184,7 @@ export function QualFomento() {
               descricao={
                 liberado
                   ? "Envie as respostas para um especialista da Origami. Ele cruza o projeto com os instrumentos indicados e diz por onde começar, o que precisa estar documentado e o que esperar de prazo."
-                  : "Deixe seu nome e e-mail ou WhatsApp para ver por que cada instrumento serve ou não, o próximo passo de cada um e os que ficaram de fora. Um especialista da Origami recebe as respostas."
+                  : "Deixe seu nome, e-mail e WhatsApp para ver por que cada instrumento serve ou não, o próximo passo de cada um e os que ficaram de fora. Um especialista da Origami recebe as respostas."
               }
               rotuloBotao={liberado ? "Quero a avaliação do projeto" : "Ver os motivos"}
               dados={dadosDoLead(resultado, respostas)}

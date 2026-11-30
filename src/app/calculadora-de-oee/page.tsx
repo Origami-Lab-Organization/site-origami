@@ -193,7 +193,8 @@ export default function PaginaCalculadoraDeOee() {
         <p>
           Na prática, a comparação útil é a da linha com ela mesma ao longo do tempo, e a decomposição importa mais que o total. Um OEE de 70% com
           a perda concentrada em paradas pede um plano diferente de um OEE de 70% perdido em velocidade. O primeiro se ataca com motivo de parada
-          registrado e manutenção; o segundo, com ciclo, abastecimento e pequenas paradas.
+          registrado e manutenção; o segundo, com ciclo, abastecimento e pequenas paradas. Para pôr cada perda em reais, com o custo da hora e o
+          das peças refugadas, use a <a href="/kit-da-fabrica/calculadora-de-perdas-de-producao">calculadora de perdas de produção</a>.
         </p>
 
         <h2 id="erros">Erros comuns no cálculo</h2>
