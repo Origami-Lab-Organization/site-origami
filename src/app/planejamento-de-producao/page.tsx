@@ -88,8 +88,8 @@ const DADOS_ESTRUTURADOS = {
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Soluções para indústria",
-          "item": "https://www.origamilab.com.br/#solucoes"
+          "name": "Guias",
+          "item": "https://www.origamilab.com.br/guias"
         },
         {
           "@type": "ListItem",
@@ -200,7 +200,7 @@ export default function PaginaPlanejamentoDeProducao() {
               {" "}
               <span aria-hidden="true">/</span>
               {" "}
-              <a href="/#solucoes">Soluções para indústria</a>
+              <a href="/guias#industria">Guias</a>
               {" "}
               <span aria-hidden="true">/</span>
               {" "}
