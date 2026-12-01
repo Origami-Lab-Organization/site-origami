@@ -280,7 +280,9 @@ export default function PaginaApontamentoDeProducao() {
                 <ul>
                   <li>
                     <strong>PCP.</strong>
-                    {" Com apontamento atrasado, o programa de amanhã é feito sobre a fábrica de anteontem."}
+                    {" Com apontamento atrasado, o programa de amanhã é feito sobre a fábrica de anteontem. O apontamento é o que fecha o ciclo do "}
+                    <a href="/planejamento-de-producao">software de PCP</a>
+                    {"."}
                   </li>
                   <li>
                     <strong>Custo.</strong>

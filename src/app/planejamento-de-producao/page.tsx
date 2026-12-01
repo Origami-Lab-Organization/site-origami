@@ -4,14 +4,21 @@ import { PreloadDaFonteSerifada } from "@/components/PreloadDaFonteSerifada";
 import { Rodape } from "@/components/Rodape";
 import { DadosEstruturados } from "@/components/DadosEstruturados";
 import { ScriptsDaPagina } from "@/components/ScriptsDaPagina";
+import { CadastroDaPlanilha, CartaoDaPlanilha } from "@/components/conteudo/PlanilhaComCadastro";
 import { atualizacaoDaPagina } from "@/conteudo/paginas";
 import { ORGANIZACAO, SITE_NODE } from "@/lib/seo/estruturados";
+import "@/estilos/ferramentas.css";
+
+const FAQ_PLANILHA =
+  "Nesta página. A planilha de PCP da Origami Lab tem os pedidos num fluxo único, com canal de entrada, prazo, prioridade e horas por setor; a carga contra a capacidade de cada setor nas próximas 8 semanas, com o gargalo de cada semana; a sequência dos pedidos abertos por prazo e prioridade; e os motivos de atraso. É grátis, sem macro, e é liberada com nome, e-mail e WhatsApp.";
+const FAQ_PROGRAMACAO =
+  "Planejamento decide o que e quanto produzir num horizonte de semanas ou meses, a partir dos pedidos e da capacidade. Programação decide a ordem e a data de cada ordem em cada setor, no curto prazo, e é refeita quando entra pedido urgente, falta material ou uma máquina para. Controle acompanha o que foi produzido, compara com o programado e registra o motivo de cada desvio, para o próximo plano partir do que aconteceu.";
 
 export const metadata: Metadata = {
   "title": {
     "absolute": "Software para PCP na indústria sob encomenda | Origami Lab"
   },
-  "description": "PCP preso a planilha e a uma pessoa? O que um sistema de planejamento e controle da produção precisa ter na indústria sob encomenda e como calcular o ROI.",
+  "description": "O que um software de PCP precisa ter na indústria sob encomenda: planilha, ERP, sistema pronto ou sob medida, o case Tecno 2000, ROI e planilha de PCP grátis.",
   "alternates": {
     "canonical": "https://www.origamilab.com.br/planejamento-de-producao"
   },
@@ -27,7 +34,7 @@ export const metadata: Metadata = {
     "url": "https://www.origamilab.com.br/planejamento-de-producao",
     "siteName": "Origami Lab",
     "title": "Software para PCP: planejamento e controle da produção na indústria",
-    "description": "PCP preso a planilha e a uma pessoa? O que um sistema de planejamento e controle da produção precisa ter na indústria sob encomenda e como calcular o ROI.",
+    "description": "O que um software de PCP precisa ter na indústria sob encomenda: planilha, ERP, sistema pronto ou sob medida, o case Tecno 2000, ROI e planilha de PCP grátis.",
     "images": [
       {
         "url": "https://www.origamilab.com.br/assets/og-cover.jpg",
@@ -59,7 +66,7 @@ const DADOS_ESTRUTURADOS = {
       "@id": "https://www.origamilab.com.br/planejamento-de-producao#webpage",
       "url": "https://www.origamilab.com.br/planejamento-de-producao",
       "name": "Software para planejamento e controle da produção (PCP) na indústria",
-      "description": "PCP preso a planilha e a uma pessoa? O que um sistema de planejamento e controle da produção precisa ter na indústria sob encomenda e como calcular o ROI.",
+      "description": "O que um software de PCP precisa ter na indústria sob encomenda: planilha, ERP, sistema pronto ou sob medida, o case Tecno 2000, ROI e planilha de PCP grátis.",
       "inLanguage": "pt-BR",
       "dateModified": atualizacaoDaPagina("/planejamento-de-producao"),
       "isPartOf": {
@@ -73,6 +80,12 @@ const DADOS_ESTRUTURADOS = {
       },
       "breadcrumb": {
         "@id": "https://www.origamilab.com.br/planejamento-de-producao#breadcrumb"
+      },
+      "hasPart": {
+        "@type": "DigitalDocument",
+        "name": "Planilha de PCP",
+        "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "isAccessibleForFree": true
       }
     },
     {
@@ -125,6 +138,22 @@ const DADOS_ESTRUTURADOS = {
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Dá, e muita indústria faz. O limite aparece quando o volume de pedidos cresce, quando a programação precisa ser refeita todo dia e quando só uma pessoa entende a planilha. A partir daí, a fábrica perde a memória do que foi prometido no dia em que essa pessoa falta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Onde baixar uma planilha de PCP grátis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": FAQ_PLANILHA
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual a diferença entre planejamento, programação e controle da produção?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": FAQ_PROGRAMACAO
           }
         },
         {
@@ -227,7 +256,7 @@ export default function PaginaPlanejamentoDeProducao() {
                   </svg>
                 </a>
                 {" "}
-                <a className="ol-btn ol-btn--ghost" href="#faq">Ir para as perguntas</a>
+                <a className="ol-btn ol-btn--ghost" href="#planilha">Baixar a planilha de PCP</a>
               </div>
             </div>
           </div>
@@ -249,13 +278,19 @@ export default function PaginaPlanejamentoDeProducao() {
                     <a href="#o-que-precisa-ter">O que um sistema de PCP precisa ter</a>
                   </li>
                   <li>
-                    <a href="#tecno-2000">O exemplo da Tecno 2000</a>
+                    <a href="#comparativo">Planilha, ERP, sistema ou sob medida</a>
+                  </li>
+                  <li>
+                    <a href="#tecno-2000">Case Tecno 2000</a>
                   </li>
                   <li>
                     <a href="#roi">Como calcular o ROI</a>
                   </li>
                   <li>
                     <a href="#comecar">Por onde começar</a>
+                  </li>
+                  <li>
+                    <a href="#planilha">Planilha de PCP grátis</a>
                   </li>
                   <li>
                     <a href="#origami">Como a Origami trabalha</a>
@@ -325,15 +360,21 @@ export default function PaginaPlanejamentoDeProducao() {
                     </dd>
                     <dt>2. Capacidade por setor ou recurso</dt>
                     <dd>
-                      Quantas horas cada setor, célula ou máquina tem por dia, e quanto já está comprometido. É o que permite responder se um prazo cabe antes de prometê-lo.
+                      {"Quantas horas cada setor, célula ou máquina tem por dia, e quanto já está comprometido. É o que permite responder se um prazo cabe antes de prometê-lo. Hora nominal não é hora produtiva: o "}
+                      <a href="/calculadora-de-oee">OEE</a>
+                      {" mostra quanto da capacidade vira peça boa."}
                     </dd>
                     <dt>3. Sequenciamento</dt>
                     <dd>
-                      A ordem de execução com base em prazo, prioridade e restrição de recurso — ajustável por quem programa, porque sempre vai haver uma razão que o sistema não conhece.
+                      {"A ordem de execução com base em prazo, prioridade e restrição de recurso — ajustável por quem programa, porque sempre vai haver uma razão que o sistema não conhece. Onde a IA ajuda nessa decisão, e onde não ajuda, está no "}
+                      <a href="/kit-da-fabrica/ia-para-pcp">diagnóstico de IA no PCP</a>
+                      {"."}
                     </dd>
                     <dt>4. Visão do que atrasou e por quê</dt>
                     <dd>
-                      Não basta saber que o pedido atrasou. É preciso registrar o motivo: falta de material, máquina parada, retrabalho, mudança do cliente. Sem o porquê, a reunião de produção discute opinião.
+                      {"Não basta saber que o pedido atrasou. É preciso registrar o motivo: falta de material, máquina parada, retrabalho, mudança do cliente. Sem o porquê, a reunião de produção discute opinião. Quando o motivo mais comum é falta de material, o problema começa no "}
+                      <a href="/kit-da-fabrica/estoque-de-seguranca-e-ponto-de-pedido">estoque de segurança e no ponto de pedido</a>
+                      {"."}
                     </dd>
                     <dt>5. Retroalimentação pelo apontamento</dt>
                     <dd>
@@ -343,10 +384,62 @@ export default function PaginaPlanejamentoDeProducao() {
                     </dd>
                   </dl>
                 </div>
-                <h2 id="tecno-2000">O exemplo da Tecno 2000</h2>
+                <h2 id="comparativo">Software de PCP: planilha, módulo do ERP, sistema de mercado ou sob medida</h2>
                 <p>
-                  Tecno 2000, indústria de mobiliário corporativo: 80% de redução no tempo de planejamento de produção através de um software que centralizou o fluxo de pedidos.
+                  Não existe um caminho certo para toda fábrica. A escolha depende de quanto o produto muda a cada pedido, de quantos pedidos entram por semana e de onde o pedido nasce antes de chegar ao ERP.
                 </p>
+                <div className="ol-tablewrap">
+                  <table className="ol-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Caminho</th>
+                        <th scope="col">Quando resolve</th>
+                        <th scope="col">Onde costuma travar</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Planilha</th>
+                        <td>Poucos pedidos por semana, uma pessoa programa e os setores gargalo são conhecidos.</td>
+                        <td>Programação refeita todo dia, mais de uma pessoa alterando, nenhum histórico do que foi prometido e apontamento que não volta para o plano.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Módulo do ERP</th>
+                        <td>Produto com estrutura e roteiro estáveis, cadastro em dia e pedido lançado no ERP assim que é vendido.</td>
+                        <td>Produto que muda a cada pedido, pedido que circula fora do ERP e capacidade ajustada numa planilha ao lado.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Sistema pronto</th>
+                        <td>Sistema de PCP ou APS de mercado, quando a fábrica segue o fluxo do produto, há gente para cadastrar roteiros, tempos e restrições, e a integração com o seu ERP já existe.</td>
+                        <td>Regras de prioridade que o produto não comporta, integração que exige redigitação e cadastro pesado demais para produção sob encomenda.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Sob medida</th>
+                        <td>Software de PCP integrado ao ERP, quando a regra é da fábrica — configuração por pedido, prioridades, setores gargalo — e precisa conversar com o ERP e com o apontamento.</td>
+                        <td>Exige um dono do processo, a capacidade dos gargalos cadastrada e um piloto com linha de base.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  {"Se o módulo do ERP ou um sistema pronto cobre o fluxo com pouca adaptação, ele é o caminho mais simples, e dizemos isso na primeira conversa. O sob medida se justifica quando a regra faz parte do jeito como a fábrica vende e produz. Os critérios dessa comparação estão em "}
+                  <a href="/software-sob-medida">quando vale desenvolver software sob medida</a>
+                  {"; se a dúvida é sobre onde termina o ERP e começa a execução, veja "}
+                  <a href="/mes-vs-erp">MES ou ERP</a>
+                  {"."}
+                </p>
+                <h2 id="tecno-2000">Case Tecno 2000: 80% menos tempo de planejamento</h2>
+                <div className="ol-key">
+                  <div className="ol-key__title">Case publicado</div>
+                  <dl>
+                    <dt>Empresa</dt>
+                    <dd>Tecno 2000, indústria de mobiliário corporativo.</dd>
+                    <dt>O que foi construído</dt>
+                    <dd>Um software que centralizou o fluxo de pedidos.</dd>
+                    <dt>Resultado</dt>
+                    <dd>80% de redução no tempo de planejamento de produção.</dd>
+                  </dl>
+                </div>
                 <p>
                   Repare onde está o ganho, conforme descrito: na centralização do fluxo de pedidos. É o primeiro item da lista acima, e em indústria sob encomenda costuma ser o que mais consome tempo de quem planeja — juntar o que chegou de cada canal antes de conseguir programar qualquer coisa.
                 </p>
@@ -356,6 +449,11 @@ export default function PaginaPlanejamentoDeProducao() {
                   {", integrada ao ERP, e a "}
                   <a href="/cases/transportadora-cabral">Central do Motorista da Transportadora Cabral</a>
                   . Nos dois, o sistema novo se integrou ao que já existia.
+                </p>
+                <p>
+                  {"O quinto item, o retorno pelo apontamento, é o que a Origami fez na Prumo Engenharia, de engenharia e manutenção: o apontamento de campo foi 100% digitalizado, e o que acontece na frente de serviço chega em tempo real à diretoria. Como isso funciona na fábrica está no guia de "}
+                  <a href="/apontamento-de-producao">apontamento de produção</a>
+                  {"."}
                 </p>
                 <h2 id="roi">Como calcular o ROI de um projeto de digitalização industrial</h2>
                 <p>
@@ -473,6 +571,14 @@ export default function PaginaPlanejamentoDeProducao() {
                   </li>
                 </ol>
                 <p>Quem hoje segura o PCP precisa participar do desenho. É quem conhece as exceções que nenhum documento registra.</p>
+                <h2 id="planilha">Planilha de PCP grátis: o mínimo, na mesma ordem</h2>
+                <p>
+                  A planilha de PCP da Origami Lab segue esses quatro passos. Todo pedido entra numa aba só, com o canal por onde chegou; a capacidade de cada setor é calculada por turno, recursos e eficiência; a carga das próximas 8 semanas aparece contra essa capacidade, com o gargalo de cada semana; e os pedidos abertos saem em sequência de prazo e prioridade. Pedido atrasado pede motivo, e a aba de atrasos mostra quais motivos se repetem.
+                </p>
+                <CartaoDaPlanilha planilha="pcp" />
+                <p>
+                  Ela resolve enquanto uma pessoa programa e os pedidos cabem numa lista. Quando o pedido precisa chegar sozinho do comercial, quando o apontamento tem que corrigir o plano no mesmo turno e quando mais de uma pessoa altera a programação, a planilha vira o problema que esta página descreve.
+                </p>
                 <h2 id="origami">Como a Origami Lab trabalha isso</h2>
                 <p>
                   Começamos com um diagnóstico de duas a quatro semanas dentro da operação, acompanhando como o pedido realmente vira produção, não como deveria virar. Dali sai o que atacar primeiro. Depois vem a construção: software em produção já no primeiro mês e ciclos curtos daí em frente, desenhados com quem planeja e com quem executa.
@@ -485,6 +591,7 @@ export default function PaginaPlanejamentoDeProducao() {
               </article>
             </div>
           </section>
+          <CadastroDaPlanilha planilha="pcp" />
           {/* ==================== Perguntas ==================== */}
           <section className="ol-faq ol-faq--page" id="faq">
             <div className="ol-faq__inner">
@@ -546,6 +653,36 @@ export default function PaginaPlanejamentoDeProducao() {
                     <p>
                       Dá, e muita indústria faz. O limite aparece quando o volume de pedidos cresce, quando a programação precisa ser refeita todo dia e quando só uma pessoa entende a planilha. A partir daí, a fábrica perde a memória do que foi prometido no dia em que essa pessoa falta.
                     </p>
+                  </div>
+                </div>
+                <div className="ol-faq__item" data-faq="">
+                  <button className="ol-faq__trigger" type="button" aria-expanded="false" aria-controls="faq-planejamento-de-producao-8">
+                    <span>Onde baixar uma planilha de PCP grátis?</span>
+                    {" "}
+                    <span className="ol-faq__icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                        <path d="M12 5v14" />
+                        <path d="M5 12h14" />
+                      </svg>
+                    </span>
+                  </button>
+                  <div className="ol-faq__body" id="faq-planejamento-de-producao-8" data-faq-body="">
+                    <p>{FAQ_PLANILHA}</p>
+                  </div>
+                </div>
+                <div className="ol-faq__item" data-faq="">
+                  <button className="ol-faq__trigger" type="button" aria-expanded="false" aria-controls="faq-planejamento-de-producao-9">
+                    <span>Qual a diferença entre planejamento, programação e controle da produção?</span>
+                    {" "}
+                    <span className="ol-faq__icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                        <path d="M12 5v14" />
+                        <path d="M5 12h14" />
+                      </svg>
+                    </span>
+                  </button>
+                  <div className="ol-faq__body" id="faq-planejamento-de-producao-9" data-faq-body="">
+                    <p>{FAQ_PROGRAMACAO}</p>
                   </div>
                 </div>
                 <div className="ol-faq__item" data-faq="">
@@ -634,6 +771,12 @@ export default function PaginaPlanejamentoDeProducao() {
                   <a className="ol-next__card" href="/integracao-erp-chao-de-fabrica">
                     <b>Integração entre ERP e chão de fábrica</b>
                     <span>Como conectar o que o ERP registra ao que a produção executa, sem trocar o ERP.</span>
+                  </a>
+                </li>
+                <li>
+                  <a className="ol-next__card" href="/kit-da-fabrica/ia-para-pcp">
+                    <b>IA no PCP</b>
+                    <span>Dez perguntas mostram quais usos de IA já cabem no seu PCP, com prompts prontos para testar.</span>
                   </a>
                 </li>
                 <li>

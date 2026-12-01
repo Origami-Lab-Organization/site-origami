@@ -33,6 +33,18 @@ type Props = {
   mensagemObrigatoria?: boolean;
   camposAdicionais?: ReactNode;
   mensagemAlternativa?: string;
+  /** O que o contato libera, nos passos e nos avisos (padrão: o detalhamento da ferramenta). */
+  entrega?: Entrega;
+};
+
+/** Textos do que acontece depois do envio. Nas ferramentas libera o
+ *  detalhamento do resultado; nos guias, uma planilha. */
+export type Entrega = {
+  passos: string[];
+  /** Completa "Não conseguimos registrar o seu contato agora…" quando o envio falha. */
+  naFalha: string;
+  /** Aviso no cartão de sucesso; null quando a mensagem de sucesso já diz o que fazer. */
+  aposEnvio: ReactNode | null;
 };
 
 type Estado = "livre" | "enviando" | "enviado" | "falhou";
@@ -68,17 +80,25 @@ async function enviarLead(corpo: Record<string, unknown>): Promise<string | null
 }
 
 /* Mesmo compromisso da FAQ de /ferramentas ("O que acontece se eu deixar o contato?"). */
-const PASSOS_DEPOIS_DO_ENVIO = [
-  "O detalhamento completo aparece na hora, nesta página.",
-  "Um especialista da Origami lê o seu resultado.",
-  "Se fizer sentido, ele fala com você pelo contato que deixou.",
-];
+const ENTREGA_DO_DETALHAMENTO: Entrega = {
+  passos: [
+    "O detalhamento completo aparece na hora, nesta página.",
+    "Um especialista da Origami lê o seu resultado.",
+    "Se fizer sentido, ele fala com você pelo contato que deixou.",
+  ],
+  naFalha: ", mas o detalhamento já está liberado no resultado",
+  aposEnvio: (
+    <>
+      O detalhamento completo já está liberado. <a href="#ferramenta">Ver o resultado</a>
+    </>
+  ),
+};
 
-function Alternativa({ ferramenta, mensagem, liberou }: { ferramenta: string; mensagem?: string; liberou: boolean }) {
+function Alternativa({ ferramenta, mensagem, naFalha }: { ferramenta: string; mensagem?: string; naFalha: string }) {
   const texto = mensagem ?? `Olá! Usei a ferramenta ${ferramenta} no site da Origami Lab e quero conversar.`;
   return (
     <p className="ol-capture__status" role="alert">
-      Não conseguimos registrar o seu contato agora{liberou ? ", mas o detalhamento já está liberado no resultado" : ""}. Fale direto com a gente pelo{" "}
+      Não conseguimos registrar o seu contato agora{naFalha}. Fale direto com a gente pelo{" "}
       <a href={`${WHATSAPP}?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener">
         WhatsApp
       </a>{" "}
@@ -88,7 +108,7 @@ function Alternativa({ ferramenta, mensagem, liberou }: { ferramenta: string; me
   );
 }
 
-export function CapturaDeLead({ ferramenta, titulo, descricao, rotuloBotao, dados, pedirPorte = true, mensagemDeSucesso, aoEnviar, contatoEssencial, pedirMensagem, mensagemObrigatoria, camposAdicionais, mensagemAlternativa }: Props) {
+export function CapturaDeLead({ ferramenta, titulo, descricao, rotuloBotao, dados, pedirPorte = true, mensagemDeSucesso, aoEnviar, contatoEssencial, pedirMensagem, mensagemObrigatoria, camposAdicionais, mensagemAlternativa, entrega = ENTREGA_DO_DETALHAMENTO }: Props) {
   const [estado, setEstado] = useState<Estado>("livre");
   const [aviso, setAviso] = useState<ProblemaDeContato | null>(null);
   const [faturamento, setFaturamento] = useState("");
@@ -149,11 +169,7 @@ export function CapturaDeLead({ ferramenta, titulo, descricao, rotuloBotao, dado
       <div className="ol-card" aria-live="polite">
         <div className="ol-capture__ok">
           {mensagemDeSucesso ?? "Recebemos. Um especialista da Origami vai ler o seu resultado e falar com você pelo contato informado."}
-          {!contatoEssencial ? (
-            <p className="ol-capture__liberado">
-              O detalhamento completo já está liberado. <a href="#ferramenta">Ver o resultado</a>
-            </p>
-          ) : null}
+          {!contatoEssencial && entrega.aposEnvio ? <p className="ol-capture__liberado">{entrega.aposEnvio}</p> : null}
         </div>
       </div>
     );
@@ -173,7 +189,7 @@ export function CapturaDeLead({ ferramenta, titulo, descricao, rotuloBotao, dado
             conversa (contatoEssencial) os passos já estão ao lado do formulário. */}
         {!contatoEssencial ? (
           <ol className="ol-lead__passos" aria-label="O que acontece depois do envio">
-            {PASSOS_DEPOIS_DO_ENVIO.map((passo) => <li key={passo}>{passo}</li>)}
+            {entrega.passos.map((passo) => <li key={passo}>{passo}</li>)}
           </ol>
         ) : null}
         <noscript><p className="ol-card__lead">Para enviar este formulário, ative o JavaScript ou use o <a href={WHATSAPP}>WhatsApp</a> ou <a href={`mailto:${EMAIL}`}>e-mail</a>.</p></noscript>
@@ -244,7 +260,7 @@ export function CapturaDeLead({ ferramenta, titulo, descricao, rotuloBotao, dado
           {estado === "enviando" ? "Enviando…" : rotuloBotao}
         </button>
       </div>
-      {estado === "falhou" ? <Alternativa ferramenta={ferramenta} mensagem={mensagemAlternativa} liberou={!contatoEssencial} /> : null}
+      {estado === "falhou" ? <Alternativa ferramenta={ferramenta} mensagem={mensagemAlternativa} naFalha={contatoEssencial ? "" : entrega.naFalha} /> : null}
       </div>
     </form>
   );

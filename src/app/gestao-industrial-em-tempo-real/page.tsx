@@ -530,7 +530,9 @@ export default function PaginaGestaoIndustrialEmTempoReal() {
                   Não substituímos o ERP — ele continua sendo a base de registro do fiscal e do financeiro. O código e os dados são da sua empresa e ficam em nuvem contratada por você; a Origami Lab é credenciada AWS.
                 </p>
                 <p>
-                  {"Na Tecno 2000, do setor de mobiliário corporativo, um software que centralizou o fluxo de pedidos levou a 80% de redução no tempo de planejamento de produção. Na Retífica Formiguense, a integração com o ERP resultou em um "}
+                  {"Na Tecno 2000, do setor de mobiliário corporativo, um "}
+                  <a href="/planejamento-de-producao">software de planejamento e controle da produção</a>
+                  {" que centralizou o fluxo de pedidos levou a 80% de redução no tempo de planejamento de produção. Na Retífica Formiguense, a integração com o ERP resultou em um "}
                   <a href="/cases/cobranca-automatica-whatsapp-retifica-formiguense">painel de inadimplência e uma régua de cobrança via WhatsApp</a>
                   .
                 </p>

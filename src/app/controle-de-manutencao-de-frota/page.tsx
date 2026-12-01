@@ -1,15 +1,18 @@
 import { ChamadaDaOrigami } from "@/components/conteudo/ChamadaDaOrigami";
 import { ChamadaFinal, Documento, LeiturasRelacionadas, Nota, Perguntas, QuadroDeFatos, Tabela } from "@/components/conteudo/blocos";
 import { PaginaDeConteudo, Seta } from "@/components/conteudo/PaginaDeConteudo";
+import { CadastroDaPlanilha, CartaoDaPlanilha } from "@/components/conteudo/PlanilhaComCadastro";
 import { FORMULARIO } from "@/conteudo/contato";
 import { SITE } from "@/conteudo/paginas";
 import { grafoDaPagina, ORGANIZACAO, type Pergunta } from "@/lib/seo/estruturados";
+import { PLANILHAS } from "@/conteudo/planilhas";
 import { metadataDaPagina } from "@/lib/seo/metadata";
+import "@/estilos/ferramentas.css";
 
 const CAMINHO = "/controle-de-manutencao-de-frota";
 const TITULO = "Controle de manutenção de frota: guia e planilha";
 const DESCRICAO = "Controle de manutenção de frota: preventiva por km ou horímetro, OS, pneus (CPK), abastecimento, checklist e indicadores, com planilha grátis.";
-const PLANILHA = "/ferramentas/planilha-de-manutencao-de-frota.xlsx";
+const PLANILHA = PLANILHAS.frota;
 const CASE = "/cases/transportadora-cabral";
 const FONTE_PNEUS = "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao9132022.pdf";
 const FONTE_JORNADA = "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13103.htm";
@@ -24,6 +27,10 @@ const PERGUNTAS: Pergunta[] = [
   {
     pergunta: "O que deve ter numa planilha de controle de manutenção preventiva de frota?",
     resposta: "Uma aba de veículos com a leitura atual de km ou horímetro, um plano com item, intervalo e último serviço, e o próximo vencimento calculado com status em dia, vence em breve ou vencido. Para virar controle, ela também precisa das ordens de serviço, do abastecimento e dos pneus ligados ao mesmo cadastro de veículos.",
+  },
+  {
+    pergunta: "Onde baixar uma planilha de manutenção de frota grátis?",
+    resposta: "Nesta página. A planilha da Origami Lab tem cadastro de veículos e máquinas, plano preventivo com vencimento por km, horas ou dias, ordens de serviço, abastecimento com consumo, pneus com CPK e indicadores por veículo. É grátis, sem macro, e é liberada com nome, e-mail e WhatsApp.",
   },
   {
     pergunta: "Como calcular o custo por km de um caminhão?",
@@ -59,17 +66,18 @@ const DADOS = grafoDaPagina({
     description: DESCRICAO,
     inLanguage: "pt-BR",
     datePublished: "2026-11-23",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-01",
     author: { "@id": ORGANIZACAO["@id"] },
     publisher: { "@id": ORGANIZACAO["@id"] },
     image: `${SITE}/assets/og-cover.jpg`,
     citation: [FONTE_PNEUS, FONTE_JORNADA, `${SITE}${CASE}`],
     about: ["Manutenção de frota", "Manutenção preventiva", "Gestão de pneus", "Controle de abastecimento", "Integração com ERP"],
+    /* Sem url do arquivo: a planilha é liberada com cadastro. */
     hasPart: {
       "@type": "DigitalDocument",
-      name: "Planilha de manutenção de frota",
+      name: PLANILHA.nome,
       encodingFormat: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      url: `${SITE}${PLANILHA}`,
+      isAccessibleForFree: true,
     },
   },
 });
@@ -106,7 +114,7 @@ export default function PaginaControleDeManutencaoDeFrota() {
           <a className="ol-btn ol-btn--ghost" href="#planilha">Ver a planilha gratuita</a>
         </>
       }
-      meta="Por Origami Lab · Formiga, Minas Gerais · Atualizado em 23/11/2026"
+      meta="Por Origami Lab · Formiga, Minas Gerais · Atualizado em 01/12/2026"
       dados={DADOS}
     >
       <Documento sumario={SUMARIO}>
@@ -184,10 +192,7 @@ export default function PaginaControleDeManutencaoDeFrota() {
           horas ou dias e status em dia, vence em breve ou vencido, ordens de serviço com causa e custo, abastecimento com consumo calculado, pneus com CPK e uma aba de
           indicadores por veículo com custo por km, consumo médio, dias parados e corretivas.
         </p>
-        <p>
-          <a href={PLANILHA} download><strong>Baixar a planilha de manutenção de frota (.xlsx)</strong></a>. As linhas marcadas como EXEMPLO mostram o preenchimento e
-          podem ser apagadas. Os intervalos dos exemplos são fictícios: use os do fabricante e da sua oficina.
-        </p>
+        <CartaoDaPlanilha planilha="frota" />
         <Nota>
           <strong>Quando a planilha deixa de bastar:</strong> várias pessoas lançando ao mesmo tempo, oficina própria com estoque, km vindo da telemetria, abastecimento
           do cartão importado todo dia ou custo que precisa chegar ao ERP sem redigitação. Aí o problema não é a fórmula; é a coleta e a integração.
@@ -255,6 +260,7 @@ export default function PaginaControleDeManutencaoDeFrota() {
         <p>Consultadas em 23/11/2026. Intervalos de manutenção, itens obrigatórios e regras de jornada mudam por veículo e operação; confirme no manual e na norma vigente.</p>
       </Documento>
 
+      <CadastroDaPlanilha planilha="frota" />
       <ChamadaDaOrigami frente="sistemas" pagina={CAMINHO} />
       <Perguntas prefixo="frota" perguntas={PERGUNTAS} />
       <LeiturasRelacionadas leituras={[

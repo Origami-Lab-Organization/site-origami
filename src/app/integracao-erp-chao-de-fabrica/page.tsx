@@ -435,7 +435,9 @@ export default function PaginaIntegracaoErpChaoDeFabrica() {
                   Começamos com um diagnóstico de duas a quatro semanas dentro da operação, ao lado de quem aponta e de quem programa, mapeando onde o dado nasce, onde para e em qual planilha reaparece. Depois priorizamos com a diretoria e construímos em ciclos curtos, com software em produção já no primeiro mês. Não substituímos o ERP. O código e os dados são da sua empresa.
                 </p>
                 <p>
-                  {"Na Tecno 2000, de mobiliário corporativo, um software que centralizou o fluxo de pedidos levou a 80% de redução no tempo de planejamento de produção. Na Retífica Formiguense, a "}
+                  {"Na Tecno 2000, de mobiliário corporativo, um "}
+                  <a href="/planejamento-de-producao">software de PCP</a>
+                  {" que centralizou o fluxo de pedidos levou a 80% de redução no tempo de planejamento de produção. Na Retífica Formiguense, a "}
                   <a href="/cases/cobranca-automatica-whatsapp-retifica-formiguense">régua de cobrança via WhatsApp</a>
                   {" foi integrada ao ERP. Na Transportadora Cabral, a "}
                   <a href="/cases/transportadora-cabral">Central do Motorista</a>

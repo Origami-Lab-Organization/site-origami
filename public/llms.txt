@@ -58,19 +58,26 @@ serviço: https://www.origamilab.com.br/desenvolvimento-de-software
   abastecimento, checklist), fórmulas de disponibilidade, custo por km,
   consumo, CPK, MTBF e MTTR, origem de cada dado, integração com o ERP e
   quando usar planilha, sistema de mercado ou software sob medida. Inclui
-  planilha Excel gratuita e cita o case da Transportadora Cabral.
+  planilha Excel gratuita, liberada na página com nome, e-mail e WhatsApp,
+  e cita o case da Transportadora Cabral.
 - [Boletim de medição](https://www.origamilab.com.br/boletim-de-medicao):
   o que o boletim de medição de obras e serviços contém, modelo de colunas
   (item, quantidade contratada, medida, acumulada, saldo, preço, glosa,
   evidência), passo a passo, ciclo até o recebimento, erros que viram glosa,
   margem por obra acompanhada durante o contrato e regras da Lei 14.133/2021
   (arts. 46, 92, 117, 140, 141 e 145), conferidas no Planalto em 23/11/2026.
+  Inclui planilha modelo de boletim de medição em Excel (abas Contrato,
+  Boletim, Glosas e Margem), gratuita e liberada na página com nome, e-mail
+  e WhatsApp.
 - [RDO, relatório diário de obra](https://www.origamilab.com.br/rdo-diario-de-obra):
   modelo de RDO (clima, efetivo, equipamentos, atividades e quantidades,
   ocorrências, paralisações, fotos, assinaturas), por que o diário de obra é
   prova em medição, pleitos e glosa, a revogação do Livro de Ordem do Confea
   (Resolução 1.140/2023), a Lei 14.133/2021 (arts. 115, 117 e 124), RDO em
   papel ou digital e como horas por frente viram custo e margem por obra.
+  Inclui modelo de RDO em Excel (RDO do dia para imprimir em A4, cadastros e
+  soma das quantidades do período para a medição), gratuito e liberado na
+  página com nome, e-mail e WhatsApp.
 - [Controle de expedição e pesagem](https://www.origamilab.com.br/controle-de-expedicao-e-pesagem):
   fluxo do caminhão da portaria à nota (tara, bruto, líquido, conferência
   com o pedido), perdas por peso digitado e por pesado x faturado, Portaria
@@ -219,8 +226,14 @@ Páginas de referência sobre os problemas de operação que a Origami Lab resol
   (PCP)](https://www.origamilab.com.br/planejamento-de-producao): o PCP que
   depende de uma pessoa e de uma planilha, o que o módulo de PCP do ERP
   costuma não resolver na indústria sob encomenda, o que um sistema de PCP
-  precisa ter, o exemplo da Tecno 2000 e um método para calcular o ROI de um
-  projeto de digitalização industrial.
+  precisa ter, quando usar planilha, módulo do ERP, sistema de PCP de
+  mercado ou software sob medida, o case Tecno 2000 (80% de redução no
+  tempo de planejamento de produção com um software que centralizou o fluxo
+  de pedidos), a diferença entre planejamento, programação e controle, e um
+  método para calcular o ROI de um projeto de digitalização industrial.
+  Inclui planilha de PCP em Excel (pedidos, capacidade por setor, carga x
+  capacidade em 8 semanas, sequência e motivos de atraso), gratuita e
+  liberada na página com nome, e-mail e WhatsApp.
 - [Apontamento de produção](https://www.origamilab.com.br/apontamento-de-producao): o que o apontamento alimenta (PCP, custo, OEE, estoque), o custo
   escondido do apontamento em papel, as formas de coletar dados no chão de
   fábrica, a integração com o ERP e como começar por um setor-piloto.

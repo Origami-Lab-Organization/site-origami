@@ -1,19 +1,23 @@
 import { ChamadaDaOrigami } from "@/components/conteudo/ChamadaDaOrigami";
 import { ChamadaFinal, Documento, LeiturasRelacionadas, Nota, Perguntas, QuadroDeFatos, Tabela } from "@/components/conteudo/blocos";
 import { PaginaDeConteudo, Seta } from "@/components/conteudo/PaginaDeConteudo";
+import { CadastroDaPlanilha, CartaoDaPlanilha } from "@/components/conteudo/PlanilhaComCadastro";
 import { FORMULARIO } from "@/conteudo/contato";
 import { SITE } from "@/conteudo/paginas";
 import { grafoDaPagina, ORGANIZACAO, type Pergunta } from "@/lib/seo/estruturados";
+import { PLANILHAS } from "@/conteudo/planilhas";
 import { metadataDaPagina } from "@/lib/seo/metadata";
+import "@/estilos/ferramentas.css";
 
 const CAMINHO = "/rdo-diario-de-obra";
-const TITULO = "RDO, relatório diário de obra: modelo e o que registrar";
-const DESCRICAO = "Modelo de RDO e o que registrar no diário de obra, por que ele é prova, o que mudou no Livro de Ordem do Confea e como o RDO digital alimenta a medição.";
+const TITULO = "RDO, relatório diário de obra: o que é e modelo em Excel";
+const DESCRICAO = "O que é RDO, modelo de relatório diário de obra grátis em Excel, o que registrar, por que ele é prova e como as quantidades do dia viram medição.";
 const LEI_14133 = "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm";
 const CONFEA_1140 = "https://normativos.confea.org.br/Ementas/Visualizar?id=78133";
 const CONFEA_1094 = "https://normativos.confea.org.br/Ementas/Visualizar?id=64183";
 const CONFEA_NOTICIA = "https://www.confea.org.br/plenario-revoga-resolucao-que-exigia-o-livro-de-ordem";
 const CASE = "/cases/prumo-engenharia";
+const PLANILHA = PLANILHAS.rdo;
 
 export const metadata = metadataDaPagina({ titulo: TITULO, descricao: DESCRICAO, caminho: CAMINHO });
 
@@ -25,6 +29,10 @@ const PERGUNTAS: Pergunta[] = [
   {
     pergunta: "O que não pode faltar em um RDO?",
     resposta: "Identificação da obra, da frente e da data, com número sequencial; clima; efetivo por função; equipamentos com horas trabalhadas e paradas; atividades com local e quantidade; ocorrências e paralisações com causa; visitas e orientações recebidas; fotos; e assinatura das duas partes. Sem a frente de serviço, o registro não serve para apropriar custo.",
+  },
+  {
+    pergunta: "Onde baixar um modelo de RDO em Excel?",
+    resposta: "Nesta página. O modelo da Origami Lab tem o RDO do dia para imprimir em A4, com clima, efetivo, equipamentos, atividades, ocorrências, paralisações, fotos e assinaturas, uma aba de cadastros com frentes, funções, equipamentos e itens do contrato, e a aba de quantidades, que soma o que foi feito por item no período para a medição. É grátis, sem macro, e é liberado com nome, e-mail e WhatsApp.",
   },
   {
     pergunta: "O Livro de Ordem do Confea ainda é obrigatório?",
@@ -60,18 +68,26 @@ const DADOS = grafoDaPagina({
     description: DESCRICAO,
     inLanguage: "pt-BR",
     datePublished: "2026-11-23",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-01",
     author: { "@id": ORGANIZACAO["@id"] },
     publisher: { "@id": ORGANIZACAO["@id"] },
     image: `${SITE}/assets/og-cover.jpg`,
     citation: [LEI_14133, CONFEA_1140, CONFEA_1094, CONFEA_NOTICIA],
     about: ["Relatório diário de obra", "Diário de obra digital", "Livro de Ordem", "Medição de obras", "Custo de obras"],
+    /* Sem url do arquivo: o modelo é liberado com cadastro. */
+    hasPart: {
+      "@type": "DigitalDocument",
+      name: PLANILHA.nome,
+      encodingFormat: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      isAccessibleForFree: true,
+    },
   },
 });
 
 const SUMARIO = [
   { id: "o-que-e", rotulo: "O que é o RDO" },
   { id: "modelo", rotulo: "Modelo: o que registrar" },
+  { id: "planilha", rotulo: "Modelo de RDO em Excel" },
   { id: "prova", rotulo: "Por que o RDO é prova" },
   { id: "obrigatoriedade", rotulo: "É obrigatório?" },
   { id: "digital", rotulo: "Papel ou digital" },
@@ -98,10 +114,10 @@ export default function PaginaRdoDiarioDeObra() {
       acoes={
         <>
           <a className="ol-btn ol-btn--primary" href={FORMULARIO}>Conversar sobre minhas obras <Seta /></a>{" "}
-          <a className="ol-btn ol-btn--ghost" href="#modelo">Ver o modelo de RDO</a>
+          <a className="ol-btn ol-btn--ghost" href="#planilha">Baixar o modelo em Excel</a>
         </>
       }
-      meta="Por Origami Lab · Formiga, Minas Gerais · Atualizado em 23/11/2026"
+      meta="Por Origami Lab · Formiga, Minas Gerais · Atualizado em 01/12/2026"
       dados={DADOS}
     >
       <Documento sumario={SUMARIO}>
@@ -138,6 +154,18 @@ export default function PaginaRdoDiarioDeObra() {
           de Ordem: datas de início e conclusão de cada etapa, relatos das visitas do responsável técnico, acidentes e danos, empresas subcontratadas e interrupções dos
           trabalhos com seus motivos. Mesmo sem a exigência, a lista serve para conferir o seu modelo.
         </Nota>
+
+        <h2 id="planilha">Modelo de RDO em Excel</h2>
+        <p>
+          O modelo da Origami Lab traz esses campos num relatório do dia pronto para imprimir em A4 e assinar, com o total de pessoas, de horas-homem e de horas
+          de equipamento calculado e a duração de cada paralisação. Frentes, funções, equipamentos e itens do contrato ficam numa aba de cadastros, para todo dia
+          usar os mesmos nomes. As quantidades de cada dia vão para uma aba que soma o período por item do contrato.
+        </p>
+        <CartaoDaPlanilha planilha="rdo" />
+        <p>
+          Essa soma é o “medido no período” do <a href="/boletim-de-medicao#planilha">modelo de boletim de medição</a>. Enquanto uma pessoa preenche e outra soma,
+          a planilha resolve; quando são várias obras, fotos no celular e um cliente que aprova no dia, o problema deixa de ser o formulário e passa a ser a coleta.
+        </p>
 
         <h2 id="prova">Por que o RDO vale como prova</h2>
         <p>
@@ -256,6 +284,7 @@ export default function PaginaRdoDiarioDeObra() {
         </p>
       </Documento>
 
+      <CadastroDaPlanilha planilha="rdo" />
       <ChamadaDaOrigami frente="sistemas" pagina={CAMINHO} />
       <Perguntas prefixo="rdo" perguntas={PERGUNTAS} />
       <LeiturasRelacionadas leituras={[

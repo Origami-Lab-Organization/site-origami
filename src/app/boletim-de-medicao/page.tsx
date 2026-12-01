@@ -1,16 +1,20 @@
 import { ChamadaDaOrigami } from "@/components/conteudo/ChamadaDaOrigami";
 import { ChamadaFinal, Documento, LeiturasRelacionadas, Nota, Perguntas, QuadroDeFatos, Tabela } from "@/components/conteudo/blocos";
 import { PaginaDeConteudo, Seta } from "@/components/conteudo/PaginaDeConteudo";
+import { CadastroDaPlanilha, CartaoDaPlanilha } from "@/components/conteudo/PlanilhaComCadastro";
 import { FORMULARIO } from "@/conteudo/contato";
 import { SITE } from "@/conteudo/paginas";
 import { grafoDaPagina, ORGANIZACAO, type Pergunta } from "@/lib/seo/estruturados";
+import { PLANILHAS } from "@/conteudo/planilhas";
 import { metadataDaPagina } from "@/lib/seo/metadata";
+import "@/estilos/ferramentas.css";
 
 const CAMINHO = "/boletim-de-medicao";
-const TITULO = "Boletim de medição: modelo e como fazer a medição de obra";
-const DESCRICAO = "O que o boletim de medição contém, modelo de colunas, passo a passo, regras da Lei 14.133 e como acompanhar a margem da obra durante o contrato.";
+const TITULO = "Boletim de medição: modelo em Excel e como fazer a medição";
+const DESCRICAO = "Planilha modelo de boletim de medição grátis em Excel, as colunas que não podem faltar, passo a passo, regras da Lei 14.133 e a margem da obra.";
 const LEI_14133 = "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm";
 const CASE = "/cases/prumo-engenharia";
+const PLANILHA = PLANILHAS.boletim;
 
 export const metadata = metadataDaPagina({ titulo: TITULO, descricao: DESCRICAO, caminho: CAMINHO });
 
@@ -36,6 +40,10 @@ const PERGUNTAS: Pergunta[] = [
     resposta: "Dá, e para poucos contratos com o mesmo formato a planilha costuma bastar. Proteja as fórmulas, numere as versões por período e guarde as evidências organizadas por data e item. A planilha deixa de bastar quando cada cliente pede um formato, as quantidades são digitadas de novo a partir do campo e o custo da obra fica em outro sistema.",
   },
   {
+    pergunta: "Onde baixar um modelo de boletim de medição em Excel?",
+    resposta: "Nesta página. A planilha da Origami Lab tem as abas Contrato, Boletim, Glosas e Margem: acumulado, saldo, percentual executado e valor do período calculados, alerta quando o saldo fica negativo, controle de glosas com responsável e a margem por item. É grátis, sem macro, e é liberada com nome, e-mail e WhatsApp.",
+  },
+  {
     pergunta: "Como saber a margem de uma obra antes do fim?",
     resposta: "Compare, a cada período de medição, o valor medido com o custo apropriado na mesma frente ou item. Para isso, horas de equipe, horas de equipamento, materiais e subcontratados precisam chegar com a frente onde foram consumidos. Quando o custo só é rateado no fechamento, a margem só aparece no encerramento do contrato.",
   },
@@ -57,18 +65,26 @@ const DADOS = grafoDaPagina({
     description: DESCRICAO,
     inLanguage: "pt-BR",
     datePublished: "2026-11-23",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-01",
     author: { "@id": ORGANIZACAO["@id"] },
     publisher: { "@id": ORGANIZACAO["@id"] },
     image: `${SITE}/assets/og-cover.jpg`,
     citation: [LEI_14133],
     about: ["Boletim de medição", "Medição de obras e serviços", "Controle de custos de obras", "Margem por obra", "Lei 14.133/2021"],
+    /* Sem url do arquivo: a planilha é liberada com cadastro. */
+    hasPart: {
+      "@type": "DigitalDocument",
+      name: PLANILHA.nome,
+      encodingFormat: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      isAccessibleForFree: true,
+    },
   },
 });
 
 const SUMARIO = [
   { id: "o-que-e", rotulo: "O que é o boletim" },
   { id: "modelo", rotulo: "Modelo de colunas" },
+  { id: "planilha", rotulo: "Planilha modelo grátis" },
   { id: "passo-a-passo", rotulo: "Como fazer a medição" },
   { id: "ciclo", rotulo: "Da medição ao recebimento" },
   { id: "erros", rotulo: "Erros que viram glosa" },
@@ -96,10 +112,10 @@ export default function PaginaBoletimDeMedicao() {
       acoes={
         <>
           <a className="ol-btn ol-btn--primary" href={FORMULARIO}>Conversar sobre meus contratos <Seta /></a>{" "}
-          <a className="ol-btn ol-btn--ghost" href="#modelo">Ver o modelo de colunas</a>
+          <a className="ol-btn ol-btn--ghost" href="#planilha">Baixar o modelo em Excel</a>
         </>
       }
-      meta="Por Origami Lab · Formiga, Minas Gerais · Atualizado em 23/11/2026"
+      meta="Por Origami Lab · Formiga, Minas Gerais · Atualizado em 01/12/2026"
       dados={DADOS}
     >
       <Documento sumario={SUMARIO}>
@@ -139,6 +155,19 @@ export default function PaginaBoletimDeMedicao() {
           800 m³ acumulados e saldo de 200 m³. Se a frente estima que ainda faltam 350 m³, o problema não está no boletim. É um aditivo de quantidade a negociar antes de
           a execução passar do contratado.
         </Nota>
+
+        <h2 id="planilha">Planilha modelo de boletim de medição em Excel</h2>
+        <p>
+          A planilha da Origami Lab já traz essas colunas com as fórmulas prontas: o acumulado, o saldo, o percentual executado e o valor do período são calculados, e
+          o saldo negativo aparece em destaque, avisando que o aditivo precisa vir antes da medição. Cada glosa ganha motivo, responsável e data de reapresentação, e a
+          aba de margem compara o valor medido com o custo apropriado em cada item, durante a obra.
+        </p>
+        <CartaoDaPlanilha planilha="boletim" />
+        <p>
+          As quantidades do período podem vir do <a href="/rdo-diario-de-obra#planilha">modelo de RDO em Excel</a>, que soma o que foi registrado em cada dia por item
+          do contrato. A planilha resolve enquanto os contratos têm o mesmo formato e uma pessoa monta o boletim; quando cada cliente pede um formato e a medição precisa
+          chegar ao faturamento no ERP, o problema deixa de ser a fórmula.
+        </p>
 
         <h2 id="passo-a-passo">Como fazer a medição de obra, passo a passo</h2>
         <ol>
@@ -259,6 +288,7 @@ export default function PaginaBoletimDeMedicao() {
         </p>
       </Documento>
 
+      <CadastroDaPlanilha planilha="boletim" />
       <ChamadaDaOrigami frente="sistemas" pagina={CAMINHO} />
       <Perguntas prefixo="boletim-medicao" perguntas={PERGUNTAS} />
       <LeiturasRelacionadas leituras={[

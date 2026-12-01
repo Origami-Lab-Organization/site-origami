@@ -296,7 +296,9 @@ export default function PaginaAutomacaoDeProcessosIndustriais() {
                 </p>
                 <p>
                   <strong>Automatizado.</strong>
-                  {" O pedido entra uma vez e alimenta direto a programação, com as regras da fábrica embutidas. Na Tecno 2000, de mobiliário corporativo, um software que centralizou o fluxo de pedidos reduziu em 80% o tempo de planejamento de produção."}
+                  {" O pedido entra uma vez e alimenta direto a programação, com as regras da fábrica embutidas. Na Tecno 2000, de mobiliário corporativo, um software que centralizou o fluxo de pedidos reduziu em 80% o tempo de planejamento de produção. O que um sistema assim precisa ter está no guia de "}
+                    <a href="/planejamento-de-producao">software de PCP</a>
+                    {"."}
                 </p>
                 <h3>2. Apontamento de produção</h3>
                 <p>

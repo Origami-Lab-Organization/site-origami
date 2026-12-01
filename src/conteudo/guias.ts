@@ -9,8 +9,8 @@ export const GRUPOS_DE_GUIAS: GrupoDeGuias[] = [
     descricao: "Os processos que costumam ficar fora do ERP em cada setor: como controlar bem, quando um sistema pronto resolve e quando vale construir sob medida.",
     guias: [
       { href: "/controle-de-manutencao-de-frota", titulo: "Controle de manutenção de frota", texto: "Preventiva por km ou horímetro, OS, pneus e abastecimento: indicadores com fórmula, integração com o ERP e uma planilha grátis para começar." },
-      { href: "/boletim-de-medicao", titulo: "Boletim de medição", texto: "O que o boletim de medição contém, modelo de colunas, passo a passo, regras da Lei 14.133 e como acompanhar a margem da obra durante o contrato." },
-      { href: "/rdo-diario-de-obra", titulo: "RDO: relatório diário de obra", texto: "O que registrar no diário de obra, por que ele vale como prova, o que mudou no Livro de Ordem do Confea e como o RDO alimenta medição e custo." },
+      { href: "/boletim-de-medicao", titulo: "Boletim de medição", texto: "O que o boletim de medição contém, passo a passo, regras da Lei 14.133, margem da obra durante o contrato e uma planilha modelo grátis em Excel." },
+      { href: "/rdo-diario-de-obra", titulo: "RDO: relatório diário de obra", texto: "O que registrar no diário de obra, por que ele vale como prova, o que mudou no Livro de Ordem do Confea e um modelo de RDO grátis em Excel." },
       { href: "/controle-de-expedicao-e-pesagem", titulo: "Controle de expedição e pesagem", texto: "Do caminhão na portaria à nota emitida: balança verificada, limite de peso, pesado x faturado e integração da expedição com o ERP." },
       { href: "/registro-de-nao-conformidade", titulo: "Registro de não conformidade e rastreabilidade", texto: "Como registrar uma não conformidade com lote, causa e ação verificada, rastrear lotes para trás e para frente e saber quando a planilha deixa de bastar." },
       { href: "/pagamento-por-qualidade-do-leite", titulo: "Recebimento de leite e pagamento por qualidade", texto: "Regras do MAPA, mapa de recebimento da SEF-MG e como montar uma tabela de bonificação que o produtor consegue conferir." },
@@ -52,7 +52,7 @@ export const GRUPOS_DE_GUIAS: GrupoDeGuias[] = [
     guias: [
       { href: "/software-para-industria-metalurgica", titulo: "Software para a indústria metalúrgica", texto: "Ordens, roteiros, lotes e custos em usinagem e produção sob encomenda: o que observar e como avaliar um piloto." },
       { href: "/tecnologia-para-industrias-minas-gerais", titulo: "Tecnologia para indústrias de Minas Gerais", texto: "A base da Origami em Formiga, o atendimento à operação e os critérios para avaliar um fornecedor regional." },
-      { href: "/planejamento-de-producao", titulo: "Planejamento e controle da produção", texto: "Prioridades, capacidade e materiais: quando o PCP deixa de caber na planilha e o que o sistema precisa resolver." },
+      { href: "/planejamento-de-producao", titulo: "Planejamento e controle da produção", texto: "Prioridades, capacidade e materiais: quando o PCP deixa de caber na planilha, o que o sistema precisa resolver e uma planilha de PCP grátis." },
       { href: "/apontamento-de-producao", titulo: "Apontamento de produção", texto: "Coleta de produção, paradas e perdas no posto de trabalho, com dado que alimenta PCP, custo, estoque e OEE." },
       { href: "/integracao-erp-chao-de-fabrica", titulo: "Integração entre ERP e chão de fábrica", texto: "Quais dados sobem e descem, quem responde por cada cadastro e como evitar movimentos duplicados." },
       { href: "/automacao-de-processos-industriais", titulo: "Automação de processos industriais", texto: "Como priorizar o fim da redigitação e das planilhas paralelas, com limites claros entre software e automação de máquinas." },
